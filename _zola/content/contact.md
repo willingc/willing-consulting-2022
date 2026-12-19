@@ -2,6 +2,9 @@
 title = "Contact"
 description = "Contact Carol Willing of Willing Consulting about open source strategy, Python, AI, and speaking engagements."
 slug = "contact"
+
+[extra]
+hide_description = true
 +++
 
 You can get in touch with me by filling out the form below. I'll do my best to
@@ -47,7 +50,6 @@ return your message within two business days.
   display: flex;
   align-items: baseline;
 }
-
 /* border, padding, margin, width */
 #fs-frm input,
 #fs-frm select,
@@ -92,7 +94,6 @@ return your message within two business days.
 #fs-frm select {
   text-transform: none;
 }
-
 #fs-frm [type="checkbox"] {
   -webkit-appearance: checkbox;
   -moz-appearance: checkbox;
@@ -101,13 +102,11 @@ return your message within two business days.
   width: auto;
   margin: 0 .5em 0 0 !important;
 }
-
 #fs-frm [type="radio"] {
   -webkit-appearance: radio;
   -moz-appearance: radio;
   appearance: radio;
 }
-
 /* address, locale */
 #fs-frm fieldset.locale input[name="city"],
 #fs-frm fieldset.locale select[name="state"],

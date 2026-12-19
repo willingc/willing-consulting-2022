@@ -11,7 +11,7 @@
       {%- endif %}
       <h1 class="title">{{ page.title }}</h1>
       {%- if page.extra.subtitle is defined %}<p class="subtitle lead">{{ page.extra.subtitle }}</p>{% endif %}
-      {%- if page.description %}<p class="description">{{ page.description }}</p>{% endif %}
+      {%- if page.description and not page.extra.hide_description is defined %}<p class="description">{{ page.description }}</p>{% endif %}
       {%- if page.taxonomies.categories is defined %}
       <ul class="title-categories list-unstyled" aria-label="Categories">
         {%- for c in page.taxonomies.categories %}
@@ -26,8 +26,10 @@
     </div>
   </header>
 
-  <div class="post-body">
-    {%- if not (page.extra.toc is defined and page.extra.toc == false) and (page.toc | length > 1 or (page.toc | length == 1 and page.toc[0].children | length > 0)) %}
+  {#- The two-column layout (TOC beside the text) applies only with a TOC. #}
+  {%- set has_toc = not (page.extra.toc is defined and page.extra.toc == false) and (page.toc | length > 1 or (page.toc | length == 1 and page.toc[0].children | length > 0)) %}
+  <div class="post-body{% if has_toc %} has-toc{% endif %}">
+    {%- if has_toc %}
     <nav class="toc" aria-labelledby="toc-title">
       <h2 id="toc-title">On this page</h2>
       <ul>

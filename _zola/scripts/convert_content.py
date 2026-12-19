@@ -79,9 +79,9 @@ SECTIONS = {
 
 # Quarto-only keys with no Zola equivalent (layout is decided by templates).
 DROP = {"format", "toc-expand", "html-math-method", "execute", "jupyter", "editor",
-        "sidebar", "hide-description", "page-layout", "section-divs", "css"}
+        "sidebar", "page-layout", "section-divs", "css"}
 KNOWN = {"title", "subtitle", "description", "date", "draft", "author",
-         "categories", "tags", "image", "image-alt", "toc", "about", "listing", "pagetitle"}
+         "categories", "tags", "image", "image-alt", "toc", "about", "listing", "pagetitle", "hide-description"}
 
 # Old feed URL -> new feed URL (served with status 200, so the URL stays the same)
 FEED_REWRITES = {
@@ -289,6 +289,11 @@ def convert_body(body: str, page: Page) -> str:
 def convert_prose(body: str, page: Page) -> str:
     src_dir = page.src_dir
 
+    # A blank line ends a raw HTML block in CommonMark (Pandoc keeps these
+    # together), so remove blank lines inside <style> and <script> elements.
+    body = re.sub(r"<(style|script)\b.*?</\1>",
+                  lambda m: re.sub(r"\n[ \t]*\n", "\n", m.group(0)), body, flags=re.S)
+
     # Images with attributes -> figure component.
     def figure(m):
         caption, src, attrs = m.group(1), m.group(2), parse_attrs(m.group(3))
@@ -442,6 +447,8 @@ def convert(src: Path, target: str) -> tuple[str, str, bool]:
         extra["image_alt"] = fm["image-alt"]
     if fm.get("toc") is False:
         extra["toc"] = False
+    if fm.get("hide-description"):
+        extra["hide_description"] = True
     if about := fm.get("about"):  # Quarto "about" page template
         if about.get("image"):
             extra["about_image"] = site_path(about["image"], page.src_dir)

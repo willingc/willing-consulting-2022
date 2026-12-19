@@ -5,6 +5,7 @@ template = "index.html"
 
 [extra]
 toc = false
+hide_description = true
 +++
 
 

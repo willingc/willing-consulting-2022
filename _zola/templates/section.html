@@ -9,7 +9,7 @@
       {%- if section.extra.subtitle is defined %}<p class="subtitle lead">{{ section.extra.subtitle }}</p>{% endif %}
     </div>
   </header>
-  <div class="post-body">
+  <div class="post-body{% if section.toc | length > 1 %} has-toc{% endif %}">
     {%- if section.toc | length > 1 %}
     <nav class="toc" aria-labelledby="toc-title">
       <h2 id="toc-title">On this page</h2>
