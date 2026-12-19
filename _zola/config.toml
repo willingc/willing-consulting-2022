@@ -1,0 +1,54 @@
+base_url = "https://www.willingconsulting.com"
+title = "Willing Consulting"
+description = "Carol Willing, Human Centered Open Source Leadership"
+default_language = "en"
+compile_sass = true
+minify_html = false
+build_search_index = false
+generate_feeds = true
+feed_filenames = ["rss.xml"]
+taxonomies = [
+  { name = "categories", feed = true },
+  { name = "tags" },
+]
+
+[slugify]
+paths = "safe"
+
+[markdown]
+lazy_async_image = true
+
+[extra]
+logo = "/images/willing-horizontal-320-77.png"
+logo_alt = "Willing Consulting"
+favicon = "/static/images/images/favicon_symbol.png"
+twitter_creator = "@WillingCarol"
+copyright = "2013-2026, Carol Willing."
+
+# Navbar. Items with `menu` become dropdowns.
+nav = [
+  { text = "Home", url = "/" },
+  { text = "About", menu = [
+    { text = "About Carol", url = "/about/" },
+    { text = "Awards", url = "/about/about-award/" },
+    { text = "Bios", url = "/about/about-bios/" },
+    { text = "Podcasts", url = "/about/about-podcasts/" },
+    { text = "Press", url = "/about/about-press/" },
+  ] },
+  { text = "Speaking", menu = [
+    { text = "Speaking", url = "/speaking/" },
+    { text = "Talks by Title", url = "/speaking/talks-title/" },
+  ] },
+  { text = "Blog", url = "/blog/" },
+  { text = "TIL", url = "/til/" },
+  { text = "PySplashLive", url = "/pysplashlive/" },
+  { text = "Contact", url = "/contact/" },
+]
+
+social = [
+  { text = "LinkedIn", url = "https://www.linkedin.com/in/carolwilling/" },
+  { text = "Mastodon", url = "https://hachyderm.io/web/@willingc" },
+  { text = "Bluesky", url = "https://bsky.app/profile/willingc.bsky.social" },
+  { text = "GitHub", url = "https://github.com/willingc" },
+  { text = "RSS", url = "/index.xml" },
+]

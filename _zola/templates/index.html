@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{#- Proof of concept: only the "latest posts" part of the homepage.
+    The hero banner and features grid come later. -#}
+{% block content %}
+{%- set posts = get_section(path="blog/posts/_index.md") %}
+<header class="title-block">
+  <div class="title-block-inner">
+    <h1 class="title">{{ config.title }}</h1>
+    <p class="subtitle lead">{{ config.description }}</p>
+  </div>
+</header>
+<section class="hello-blog" aria-labelledby="latest-title">
+  <h2 id="latest-title">Latest posts</h2>
+  <div class="listing-grid listing-grid-3">
+    {%- for p in posts.pages[:3] %}{{ <post_card p={p} /> }}{% endfor %}
+  </div>
+  <p><a href="/blog/">All posts</a></p>
+</section>
+{% endblock content %}

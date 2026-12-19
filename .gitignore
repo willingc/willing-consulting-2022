@@ -18,3 +18,10 @@ package-lock.json
 
 # Environment files
 .env*
+
+# Zola proof of concept (_zola/): build output, image caches, and image copies
+# made by _zola/scripts/sync_images.sh
+/_zola/public/
+/_zola/static/processed_images/
+/_zola/static/static/
+/_zola/static/images/

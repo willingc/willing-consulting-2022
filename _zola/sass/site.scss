@@ -1,0 +1,40 @@
+// Site stylesheet: Bootstrap 5.3 + Bootswatch Simplex + Willing Consulting
+// overrides, in the same order Quarto layers them. Compiled by Zola (grass).
+
+// 1. Variable defaults: ours first, so they win over Simplex's !default values.
+@import "wilcon-defaults";
+@import "vendor/simplex-defaults";
+
+// 2. Bootstrap configuration
+@import "vendor/bootstrap/functions";
+@import "vendor/bootstrap/variables";
+@import "vendor/bootstrap/variables-dark";
+@import "vendor/bootstrap/maps";
+@import "vendor/bootstrap/mixins";
+@import "vendor/bootstrap/utilities";
+
+// 3. Bootstrap layout and components (only what the site uses)
+@import "vendor/bootstrap/root";
+@import "vendor/bootstrap/reboot";
+@import "vendor/bootstrap/type";
+@import "vendor/bootstrap/images";
+@import "vendor/bootstrap/containers";
+@import "vendor/bootstrap/grid";
+@import "vendor/bootstrap/tables";
+@import "vendor/bootstrap/forms";
+@import "vendor/bootstrap/buttons";
+@import "vendor/bootstrap/transitions";
+@import "vendor/bootstrap/dropdown";
+@import "vendor/bootstrap/nav";
+@import "vendor/bootstrap/navbar";
+@import "vendor/bootstrap/card";
+@import "vendor/bootstrap/badge";
+@import "vendor/bootstrap/alert";
+@import "vendor/bootstrap/close";
+@import "vendor/bootstrap/helpers";
+@import "vendor/bootstrap/utilities/api";
+
+// 4. Theme and site rules
+@import "vendor/simplex-rules";
+@import "wilcon-rules";
+@import "layout";
