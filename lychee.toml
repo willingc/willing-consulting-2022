@@ -1,10 +1,11 @@
 # Link checker configuration for lychee, used by .github/workflows/links.yml.
 #
-# The workflow checks the *rendered* site, so .qmd links are verified the way
+# The workflow checks the *built* site, so links are verified the way
 # visitors see them. To run the same check locally:
 #
-#   quarto render
-#   lychee --root-dir "$PWD/_site" '_site/**/*.html'
+#   zola build --base-url "file://$PWD/public"
+#   npx pagefind@1.6.0 --site public
+#   lychee --root-dir "$PWD/public" 'public/**/*.html'
 
 # Resolve directory links like /blog/ to /blog/index.html
 index_files = ["index.html"]

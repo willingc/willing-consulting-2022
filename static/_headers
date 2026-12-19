@@ -1,0 +1,46 @@
+# Netlify response headers.
+#
+# Zola copies everything in static/ into public/, and Netlify applies this
+# file to the published site. Keep all header rules here rather than in
+# netlify.toml.
+#
+# CSP sources, by what needs them:
+#   'wasm-unsafe-eval'              - Pagefind search (/search/) runs as WebAssembly
+#   plausible.io                    - analytics script and event reporting (templates/partials/plausible.html)
+#   gist.github.com, githubassets   - gist component embeds (script + stylesheet)
+#   assets.calendly.com, calendly   - scheduling widget on contact page
+#   formspree.io                    - contact form submission
+#   youtube, willingc.github.io     - embedded videos and slides
+#   font-src data:                  - kept from the Quarto site (AnchorJS); nothing loads a data: font now
+#
+# All scripts, styles and fonts are self-hosted under static/. If you add a
+# third-party embed, script, font or API, add its origin here.
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-inline' https://plausible.io https://gist.github.com https://assets.calendly.com; style-src 'self' 'unsafe-inline' https://github.githubassets.com; img-src 'self' https: data:; font-src 'self' data:; frame-src 'self' https://www.youtube.com https://willingc.github.io https://calendly.com https://app.netlify.com; connect-src 'self' https://plausible.io; form-action 'self' https://formspree.io
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Cache headers for static assets
+# CSS and JS keep the same filenames across deploys (e.g. site.css, js/*.js), so use a
+# short max-age without `immutable` to avoid serving stale files after a deploy.
+/*.css
+  Cache-Control: public, max-age=3600
+
+/*.js
+  Cache-Control: public, max-age=3600
+
+/*.png
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.jpg
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.woff2
+  Cache-Control: public, max-age=31536000, immutable

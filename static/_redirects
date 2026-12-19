@@ -1,0 +1,79 @@
+# Redirects from the old Quarto site's URLs to the Zola site's.
+# Generated once at migration (see ZOLA_MIGRATION.md); edit by hand from now on.
+# Netlify splats can't match a .html suffix, so each page has its own line.
+
+# Old feed URLs (Quarto) -> Zola feeds. Status 200 keeps the URL unchanged.
+/index.xml  /blog/posts/rss.xml  200
+/blog/index.xml  /blog/posts/rss.xml  200
+/blog/index-posts.xml  /blog/posts/rss.xml  200
+/blog/index-python.xml  /categories/python/rss.xml  200
+/til/index.xml  /til/rss.xml  200
+
+# Old page URLs (Quarto, .html) -> Zola pretty URLs.
+/blog/posts/2013-02-05-using-senses-to-guide-yourself-through-the-fog.html  /blog/posts/2013-02-05-using-senses-to-guide-yourself-through-the-fog/  301
+/blog/posts/2013-02-10-sharing-the-knowledge.html  /blog/posts/2013-02-10-sharing-the-knowledge/  301
+/blog/posts/2013-03-08-intwomen2013.html  /blog/posts/2013-03-08-intwomen2013/  301
+/blog/posts/2013-03-15-xblock.html  /blog/posts/2013-03-15-xblock/  301
+/blog/posts/2013-03-18-moving-forward-monday-the-ada-initiative.html  /blog/posts/2013-03-18-moving-forward-monday-the-ada-initiative/  301
+/blog/posts/2013-08-12-moving-forward-monday-mom.html  /blog/posts/2013-08-12-moving-forward-monday-mom/  301
+/blog/posts/2013-08-13-earn-mitocw.html  /blog/posts/2013-08-13-earn-mitocw/  301
+/blog/posts/2013-08-19-moving-forward-monday-meaningful-mindful-mental-health-resources.html  /blog/posts/2013-08-19-moving-forward-monday-meaningful-mindful-mental-health-resources/  301
+/blog/posts/2013-08-24-ww-allen-bradley.html  /blog/posts/2013-08-24-ww-allen-bradley/  301
+/blog/posts/2013-09-24-tealeaves.html  /blog/posts/2013-09-24-tealeaves/  301
+/blog/posts/2013-09-29-weekend-whimsy-string-theory-the-hics-and-candy-chang.html  /blog/posts/2013-09-29-weekend-whimsy-string-theory-the-hics-and-candy-chang/  301
+/blog/posts/2013-12-22-inkscapefaq.html  /blog/posts/2013-12-22-inkscapefaq/  301
+/blog/posts/2014-02-07-weekend-wisdom-python.html  /blog/posts/2014-02-07-weekend-wisdom-python/  301
+/blog/posts/2014-02-07-what-can-you-do-in-8-minutes-the-importance-of-allies-in-advocacy.html  /blog/posts/2014-02-07-what-can-you-do-in-8-minutes-the-importance-of-allies-in-advocacy/  301
+/blog/posts/2014-02-18-two-django-licious-scoops.html  /blog/posts/2014-02-18-two-django-licious-scoops/  301
+/blog/posts/2014-03-01-saturday-sharing-some-git-goodness.html  /blog/posts/2014-03-01-saturday-sharing-some-git-goodness/  301
+/blog/posts/2014-03-03-monday-mention-newcomers-to-open-source-development.html  /blog/posts/2014-03-03-monday-mention-newcomers-to-open-source-development/  301
+/blog/posts/2014-06-07-security-and-cryptography-gems.html  /blog/posts/2014-06-07-security-and-cryptography-gems/  301
+/blog/posts/2014-07-14-scipy-2014-a-mother-and-daughter-share-creativity-computer-science-and-communication.html  /blog/posts/2014-07-14-scipy-2014-a-mother-and-daughter-share-creativity-computer-science-and-communication/  301
+/blog/posts/2015-01-21-music-data-science-and-community-poster-at-pycon-2014.html  /blog/posts/2015-01-21-music-data-science-and-community-poster-at-pycon-2014/  301
+/blog/posts/2015-02-03-i-am-not-a-tree.html  /blog/posts/2015-02-03-i-am-not-a-tree/  301
+/blog/posts/2015-02-18-decorators-visualized.html  /blog/posts/2015-02-18-decorators-visualized/  301
+/blog/posts/2015-03-02-security-at-the-seams.html  /blog/posts/2015-03-02-security-at-the-seams/  301
+/blog/posts/2015-03-04-building-a-better-community.html  /blog/posts/2015-03-04-building-a-better-community/  301
+/blog/posts/2015-03-18-mentor-music-and-motivation.html  /blog/posts/2015-03-18-mentor-music-and-motivation/  301
+/blog/posts/2015-06-03-play-it-again-pyvideo-org.html  /blog/posts/2015-06-03-play-it-again-pyvideo-org/  301
+/blog/posts/2015-06-09-mission-moment-hammond.html  /blog/posts/2015-06-09-mission-moment-hammond/  301
+/blog/posts/2015-08-04-change-community-compassion.html  /blog/posts/2015-08-04-change-community-compassion/  301
+/blog/posts/2015-08-09-whats-a-fab-lab.html  /blog/posts/2015-08-09-whats-a-fab-lab/  301
+/blog/posts/2017-06-04-snakes-planets.html  /blog/posts/2017-06-04-snakes-planets/  301
+/blog/posts/2018-08-09-sunrise-semester.html  /blog/posts/2018-08-09-sunrise-semester/  301
+/blog/posts/2018-09-30-getting-started.html  /blog/posts/2018-09-30-getting-started/  301
+/blog/posts/2018-10-01-jupyter-ipython.html  /blog/posts/2018-10-01-jupyter-ipython/  301
+/blog/posts/2019-07-01-locations-and-git.html  /blog/posts/2019-07-01-locations-and-git/  301
+/blog/posts/2019-09-19-python-beta.html  /blog/posts/2019-09-19-python-beta/  301
+/blog/posts/2019-11-02-python-steering-retro.html  /blog/posts/2019-11-02-python-steering-retro/  301
+/blog/posts/2023-06-03-migrating-quarto.html  /blog/posts/2023-06-03-migrating-quarto/  301
+/blog/posts/2023-06-04-ai-ethics.html  /blog/posts/2023-06-04-ai-ethics/  301
+/blog/posts/2023-06-04-shiny.html  /blog/posts/2023-06-04-shiny/  301
+/blog/posts/2023-11-20-why-sponsor-pyladies.html  /blog/posts/2023-11-20-why-sponsor-pyladies/  301
+/blog/posts/2024-11-11-napari-dev.html  /blog/posts/2024-11-11-napari-dev/  301
+/blog/posts/2024-11-19-napari-container.html  /blog/posts/2024-11-19-napari-container/  301
+/blog/posts/2025-05-29_napari_remote_gpu.html  /blog/posts/2025-05-29_napari_remote_gpu/  301
+/blog/posts/2026-05-24_pycon_ai.html  /blog/posts/2026-05-24_pycon_ai/  301
+/about.html  /about/  301
+/about/about-award.html  /about/about-award/  301
+/about/about-bios.html  /about/about-bios/  301
+/about/about-podcasts.html  /about/about-podcasts/  301
+/about/about-press.html  /about/about-press/  301
+/speaking.html  /speaking/  301
+/speaking/talks-title.html  /speaking/talks-title/  301
+/contact.html  /contact/  301
+/pysplashlive.html  /pysplashlive/  301
+/til/ai-ethics.html  /til/ai-ethics/  301
+/til/ai-security.html  /til/ai-security/  301
+/til/book-generative-dl.html  /til/book-generative-dl/  301
+/til/containers.html  /til/containers/  301
+/til/images.html  /til/images/  301
+/til/julia.html  /til/julia/  301
+/til/papers-to-read.html  /til/papers-to-read/  301
+/til/podcasts.html  /til/podcasts/  301
+/til/qt-start.html  /til/qt-start/  301
+/til/quarto-markdown.html  /til/quarto-markdown/  301
+/til/raising-hand-zoom.html  /til/raising-hand-zoom/  301
+/til/repo-review.html  /til/repo-review/  301
+/til/sequoia-tips.html  /til/sequoia-tips/  301
+/til/nvchad.html  /til/nvchad/  301

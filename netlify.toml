@@ -1,32 +1,18 @@
-## Netlify configuration for Quarto site
-## The Quarto build outputs the static site to the `_site/` directory.
+## Netlify configuration for the Zola site.
+## scripts/netlify_build.sh runs `zola build` and indexes the site for
+## search (Pagefind), writing the static site to public/. The same build
+## runs for production (push to main) and Deploy Previews (pull requests).
 [build]
-publish = "_site"
+command = "sh scripts/netlify_build.sh"
+publish = "public"
 
-## Zola migration proof of concept (zola-migration branch): Deploy Previews
-## build the Zola site in _zola/ instead. Production is unchanged.
-## The Quarto plugin below still runs in previews (plugins apply to every
-## context), rendering _site/ unused alongside. Lighthouse audits of pages
-## that don't exist in the Zola build (old .html URLs) log an error but
-## don't fail the build, since no score thresholds are set.
-[context.deploy-preview]
-command = "sh _zola/scripts/netlify_build.sh"
-publish = "_zola/public"
-
-  [context.deploy-preview.environment]
+  ## Netlify's build image installs this Zola release.
+  [build.environment]
   ZOLA_VERSION = "0.23.6"
 
-## Quarto plugin: installs Quarto and runs `quarto render` on every Netlify
-## build (production on push to main, and Deploy Previews on pull requests).
-## `version` is a quarto-cli GitHub release tag, so keep the leading "v".
-## A QUARTO_VERSION environment variable in Netlify overrides this value.
-[[plugins]]
-package = "@quarto/netlify-plugin-quarto"
-  [plugins.inputs]
-  version = "v1.11.9"
-
-## Response headers live in `_headers`, which Quarto copies into _site/
-## (see `project: resources` in _quarto.yml).
+## Response headers live in static/_headers, which Zola copies into public/.
+## Old Quarto URLs (/about.html, /blog/posts/*.html, ...) redirect to the new
+## ones via static/_redirects.
 
 ## Lighthouse plugin: audits pages during the build and publishes HTML reports
 ## under /reports/ on every deploy (production and Deploy Previews).
@@ -34,10 +20,10 @@ package = "@quarto/netlify-plugin-quarto"
 ## By default this plugin runs *after* the deploy is live (onSuccess) and
 ## discards output_path, so no report is ever published. Setting
 ## fail_deploy_on_score_thresholds = "true" makes it run in onPostBuild
-## instead, which serves _site/ locally and can write reports into it.
+## instead, which serves public/ locally and can write reports into it.
 ## No thresholds are set, so low scores never fail the build.
 ##
-## Note: these audits serve _site/ from a local static server, so Netlify's
+## Note: these audits serve public/ from a local static server, so Netlify's
 ## response headers (_headers) and CDN caching are not part of the scores.
 [[plugins]]
 package = "@netlify/plugin-lighthouse"
@@ -53,9 +39,9 @@ package = "@netlify/plugin-lighthouse"
   output_path = "reports/blog.html"
 
   [[plugins.inputs.audits]]
-  path = "blog/posts/2026-05-24_pycon_ai.html"
+  path = "blog/posts/2026-05-24_pycon_ai/index.html"
   output_path = "reports/blog-post.html"
 
   [[plugins.inputs.audits]]
-  path = "contact.html"
+  path = "contact/index.html"
   output_path = "reports/contact.html"

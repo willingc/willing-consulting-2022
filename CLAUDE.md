@@ -4,54 +4,64 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Personal/consulting website for Carol Willing (willingconsulting.com), built with [Quarto](https://quarto.org/) and deployed to Netlify.
+Personal/consulting website for Carol Willing (willingconsulting.com), built with [Zola](https://www.getzola.org/) 0.23 and deployed to Netlify. It was migrated from Quarto in December 2026; `ZOLA_MIGRATION.md` records how and why.
 
 ## Commands
 
-- **Preview locally:** `quarto preview`
-- **Render site:** `quarto render` (outputs to `_site/`)
-- **Compile SCSS manually:** `sass wilcon.scss wilcon.css`
-- **Regenerate card and post header images:** `python3 _scripts/make_thumbnails.py` (macOS; needs `cwebp` from `brew install webp`). Run after adding or changing a post's front-matter `image`, and commit the files under `thumbs/`.
+- **Preview locally:** `zola serve`
+- **Build site:** `zola build` (outputs to `public/`)
+- **Search index:** `npx --yes pagefind@1.6.0 --site public` after `zola build` (`zola serve` doesn't build it, so `/search/` only works on a full build)
+- **Check links like CI:** `zola build --base-url "file://$PWD/public"`, then the Pagefind command, then `lychee --root-dir "$PWD/public" 'public/**/*.html'`
 
-There are no tests or linters configured for this project.
+Sass in `sass/` is compiled by Zola on every build; there is no separate CSS step. There are no tests.
+
+## Zola 0.23 / Tera v2 notes
+
+Zola 0.23 uses Tera v2, which differs from most Zola docs and themes online:
+
+- No macros or shortcodes. Reusable pieces are **components**, defined in any template (here `templates/components.html`) with `{% component name(arg: string = "x") %}…{% endcomponent name %}` and called from templates *and* Markdown as `{{ <name arg="text" other={expr} /> }}`, or with a body: `{% <name arg="x"> %}…{% </name> %}`.
+- Variables are passed in braces (`other={page.title}`). `default` is `or`. Undefined variables are errors, so guard with `is defined`.
+- Front matter is strict: unknown keys are errors. Put custom keys under `[extra]`.
+- Content can't call `get_section` while it renders; the homepage swaps a `<!-- latest-posts -->` marker for cards in `templates/index.html` instead.
+- In Markdown, a blank line ends a raw HTML block, so keep `<style>`, `<script>` and multi-line HTML free of blank lines.
 
 ## Deployment
 
 - Deployed by **Netlify's Git integration**: pushes to `main` build production; pull requests get Deploy Previews. There is no GitHub Actions deploy workflow.
-- `@quarto/netlify-plugin-quarto` (configured in `netlify.toml`) installs Quarto and runs `quarto render` during Netlify builds. The Quarto version is pinned there via `version = "v1.11.9"` (a quarto-cli release tag, leading `v` required); a `QUARTO_VERSION` env var in Netlify overrides it.
-- Response headers (CSP, security, caching) live in `_headers`, which Quarto copies into `_site/` via `project: resources` in `_quarto.yml`. Do not put headers in `netlify.toml`.
-- When adding a new third-party embed, script, font, or API, update the Content-Security-Policy in `_headers` or it will be blocked.
-- Lighthouse plugin runs during the build (`onPostBuild`, via `fail_deploy_on_score_thresholds = "true"` with no thresholds, so it never fails the build) and publishes HTML reports: `/reports/lighthouse.html` (home), `/reports/blog.html`, `/reports/blog-post.html`, `/reports/contact.html`. Audits run against `_site/` served locally, so `_headers` and CDN caching are not reflected in the scores.
+- `netlify.toml` runs `scripts/netlify_build.sh` (`zola build` with the deploy's base URL, then Pagefind) and publishes `public/`. Netlify installs Zola from `ZOLA_VERSION` in `netlify.toml`.
+- Response headers (CSP, security, caching) live in `static/_headers`, which Zola copies into `public/`. Do not put headers in `netlify.toml`.
+- When adding a new third-party embed, script, font, or API, update the Content-Security-Policy in `static/_headers` or it will be blocked. `'wasm-unsafe-eval'` is there for Pagefind search.
+- `static/_redirects` maps every old Quarto URL (`/about.html`, `/blog/posts/x.html`, old feed URLs) to the new one. Keep it when renaming pages.
+- Lighthouse plugin runs during the build (`onPostBuild`, via `fail_deploy_on_score_thresholds = "true"` with no thresholds, so it never fails the build) and publishes HTML reports: `/reports/lighthouse.html` (home), `/reports/blog.html`, `/reports/blog-post.html`, `/reports/contact.html`. Audits run against `public/` served locally, so `_headers` and CDN caching are not reflected in the scores.
+- `.github/workflows/links.yml` (weekly) builds the site and checks links with lychee (`lychee.toml`), reporting to a "Link Checker Report" issue.
 
 ## Architecture
 
-### Content Structure
+### Content Structure (`content/`)
 
-- `index.qmd` — Homepage with custom `page-layout: custom` and hero banner
-- `blog/posts/` — Blog posts (each in its own directory or as `.qmd` files)
-- `til/` — "Today I Learned" section
-- `about/` — About pages (bios, awards, podcasts, press)
-- `speaking.qmd` — Speaking engagements
-- `talks/` — Talk materials
+- `_index.md` — Homepage (`templates/index.html`): hero banner, features, latest three posts
+- `blog/posts/` — Blog posts (one `.md` each; section has `render = false` and the feed). `blog/_index.md` is the listing page (`templates/blog.html`)
+- `til/` — "Today I Learned" (`templates/til.html`)
+- `about/` — About pages (`templates/about.html` for the index; bios, awards, podcasts, press)
+- `speaking/`, `contact.md`, `pysplashlive.md`, `search.md`
+- Taxonomies: `categories` (with per-category feeds) and `tags`
 
-### Styling
+Images live under `static/`: `static/static/images/…` is served at `/static/images/…` and `static/images/…` at `/images/…` (URLs kept from the Quarto site). Front matter `image` holds the public URL.
 
-- **Theme:** Simplex base theme with custom overrides in `wilcon.scss`
-- **Brand colors:** Deep Cove (`#040A2B`), Bay of Many (`#244A7B`), Calypso (`#326494`), Malibu (`#5BB2F9`), Lightest Blue (`#bde0fe`)
-- **Fonts:** System font stacks set in `wilcon.scss` (SF Pro on Apple, Segoe UI on Windows, Roboto on Android). No web fonts are loaded; the Simplex theme's Open Sans import is disabled with `$web-font-path: false`.
-- `index.css` — Homepage-specific layout (hero banner, features grid, blog section)
-- `styles.css` — Global overrides (accessibility fixes for listing card headings, navbar)
+### Templates (`templates/`)
 
-### Key Customizations
+- `base.html` — head (Open Graph, feed, CSS, Plausible), navbar (from `extra.nav` in `config.toml`), search box, footer (from `extra.social`). Loads the lightbox only on pages with images.
+- `page.html` / `section.html` — Blog posts get the title banner, header image, a left table of contents and previous/next links; other pages get a plain title and a right TOC (as Quarto did).
+- `components.html` — `post_card`, `card_image`/`header_image` (Zola `resize_image` makes the small WebP versions at build time, cached in `static/processed_images/`), `figure`, `callout`, `youtube`, `gist`, `mermaid`, `kbd`.
+- `search.html` — Pagefind Component UI; `static/js/search-init.js` runs the `?q=` query from the navbar box.
 
-- `listing-grid-a11y.ejs` — Custom EJS listing template that uses `<h2>` for card titles (accessibility fix for heading hierarchy)
-- `execute: freeze: auto` in `_quarto.yml` — Computational outputs are frozen (stored in `_freeze/`)
-- Post-render scripts (`project: post-render` in `_quarto.yml`, run on Quarto's bundled Deno):
-  - `_post-render-card-headings.ts` — changes the blog listing's card titles from Quarto's default `<h5>` to `<h2>` (heading order); `styles.css` sizes them to match
-  - `_post-render-defer-scripts.ts` — adds `defer` to Quarto's `site_libs` scripts in `<head>` so pages render without waiting for them (except `glightbox.min.js`, whose inline setup runs immediately). If a Quarto upgrade adds an inline script that calls a library before `DOMContentLoaded`, add that library to `KEEP_BLOCKING`.
-  - `_post-render-images.ts` — points listing card images (home, blog, about) at `thumbs/cards/` and blog post header images at `thumbs/headers/` (see `thumbs/manifest.json`), and adds width/height to those and to the navbar logo. Social previews (`og:image`) still use the originals; images without a small version keep the original.
+### Styling (`sass/`)
 
-### Quarto Extensions
+- `site.scss` imports vendored Bootstrap 5.3 and the Bootswatch Simplex theme (`sass/vendor/`, see its README), then the site's own partials.
+- **Brand colors:** Deep Cove (`#040A2B`), Bay of Many (`#244A7B`), Calypso (`#326494`), Malibu (`#5BB2F9`), Lightest Blue (`#bde0fe`) — in `_wilcon-defaults.scss`
+- **Fonts:** System font stacks (SF Pro on Apple, Segoe UI on Windows, Roboto on Android). No web fonts; the Simplex Open Sans import is disabled with `$web-font-path: false`. Icons come from a 7-glyph Bootstrap Icons subset (`static/fonts/`, glyph map `$bi-glyphs` in `_layout.scss`).
+- `_layout.scss` — page layout, cards, TOC, code blocks, search; `_home.scss` — homepage.
 
-- `quarto-ext/fontawesome` — Font Awesome icons
-- `sellorm/social-embeds` — Social media embeds
+### Self-hosted JavaScript (`static/js/`)
+
+Bootstrap (navbar dropdowns), GLightbox, Mermaid (only on pages with `extra.mermaid`). Nothing loads from a CDN.
