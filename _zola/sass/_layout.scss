@@ -331,4 +331,18 @@ $bi-glyphs: (
   .bi-search { position: absolute; left: .6rem; top: 50%; transform: translateY(-50%); color: $gray-600; }
   input { padding-left: 2rem; min-width: 12rem; }
 }
-.site-search { max-width: 800px; margin: 0 auto; }
+.site-search {
+  max-width: 800px;
+  margin: 0 auto;
+  // Pagefind's components reset inherited styles; pass the site's in.
+  --pf-font: var(--bs-body-font-family);
+  --pf-text: var(--bs-body-color);
+  --pf-border-focus: #326494;
+  --pf-outline-focus: #326494;
+  --pf-input-height: 44px;
+  --pf-input-font-size: 17px;
+  --pf-result-title-font-size: 1.1rem;
+  --pf-result-excerpt-font-size: .95rem;
+  --pf-results-gap: 1rem;
+  pagefind-summary { display: block; margin: 1rem 0 .5rem; }
+}

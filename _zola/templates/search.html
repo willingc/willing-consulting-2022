@@ -1,16 +1,20 @@
 {% extends "base.html" %}
 
-{#- Search results (Pagefind). The index is built after `zola build` by
-    `npx pagefind --site public` (see scripts/netlify_build.sh). -#}
-{% block head %}<link rel="stylesheet" href="/pagefind/pagefind-ui.css">{% endblock head %}
+{#- Search results, using Pagefind's Component UI. The index is built after
+    `zola build` by `npx pagefind --site public` (see scripts/netlify_build.sh). -#}
+{% block head %}<link rel="stylesheet" href="/pagefind/pagefind-component-ui.css">{% endblock head %}
 
 {% block content %}
 <header class="title-block"><div class="title-block-inner"><h1 class="title">Search</h1></div></header>
-<div id="search" class="site-search"></div>
+<div class="site-search">
+  <pagefind-input placeholder="Search the site" autofocus></pagefind-input>
+  <pagefind-summary></pagefind-summary>
+  <pagefind-results></pagefind-results>
+</div>
 <noscript><p>Search needs JavaScript. You can browse the <a href="/blog/">blog</a> and <a href="/til/">TIL</a> instead.</p></noscript>
 {% endblock content %}
 
 {% block scripts %}
-<script src="/pagefind/pagefind-ui.js" defer></script>
-<script src="/js/search-init.js" defer></script>
+<script src="/pagefind/pagefind-component-ui.js" type="module"></script>
+<script src="/js/search-init.js" type="module"></script>
 {% endblock scripts %}
