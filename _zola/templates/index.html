@@ -1,20 +1,15 @@
 {% extends "base.html" %}
 
-{#- Proof of concept: only the "latest posts" part of the homepage.
-    The hero banner and features grid come later. -#}
+{#- Homepage. The content (hero, about, features, recent posts) is Markdown
+    in content/_index.md, converted from index.qmd; it spans the full width
+    so its colored bands reach the window edges.
+
+    Content can't list other pages while it's being rendered, so it holds a
+    <!-- latest-posts --> marker that this template replaces with cards. -#}
+{% block main_class %}home{% endblock main_class %}
+
 {% block content %}
 {%- set posts = get_section(path="blog/posts/_index.md") %}
-<header class="title-block">
-  <div class="title-block-inner">
-    <h1 class="title">{{ config.title }}</h1>
-    <p class="subtitle lead">{{ config.description }}</p>
-  </div>
-</header>
-<section class="hello-blog" aria-labelledby="latest-title">
-  <h2 id="latest-title">Latest posts</h2>
-  <div class="listing-grid listing-grid-3">
-    {%- for p in posts.pages[:3] %}{{ <post_card p={p} /> }}{% endfor %}
-  </div>
-  <p><a href="/blog/">All posts</a></p>
-</section>
+{%- set cards %}<div class="listing-grid listing-grid-3">{% for p in posts.pages[:3] %}{{ <post_card p={p} home={true} /> }}{% endfor %}</div>{% endset %}
+{{ section.content | safe | replace(from="<!-- latest-posts -->", to=cards) | safe }}
 {% endblock content %}

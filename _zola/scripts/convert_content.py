@@ -54,6 +54,7 @@ FIGURES = ZOLA / "static" / "figures"  # frozen outputs of executable cells
 # Source glob (relative to ROOT) -> Zola content path, given the file stem.
 # Files that become section index pages (_index.md) get SECTIONS settings.
 SOURCES = [
+    ("index.qmd", lambda s: "_index.md"),
     ("blog/posts/*.qmd", lambda s: f"blog/posts/{s}.md"),
     ("about.qmd", lambda s: "about/_index.md"),
     ("about/*.qmd", lambda s: f"about/{s}.md"),
@@ -69,6 +70,7 @@ SKIP = {"til/index.qmd"}  # matched by til/*.qmd too; converted once, as a secti
 
 # Settings for generated section index pages (Zola section front matter).
 SECTIONS = {
+    "_index.md": {"template": "index.html"},
     "about/_index.md": {"template": "about.html", "sort_by": "title"},
     "speaking/_index.md": {"template": "section.html", "insert_anchor_links": "right"},
     "til/_index.md": {"template": "til.html", "sort_by": "date", "generate_feeds": True,
@@ -77,9 +79,9 @@ SECTIONS = {
 
 # Quarto-only keys with no Zola equivalent (layout is decided by templates).
 DROP = {"format", "toc-expand", "html-math-method", "execute", "jupyter", "editor",
-        "sidebar", "hide-description"}
+        "sidebar", "hide-description", "page-layout", "section-divs", "css"}
 KNOWN = {"title", "subtitle", "description", "date", "draft", "author",
-         "categories", "tags", "image", "image-alt", "toc", "about", "listing"}
+         "categories", "tags", "image", "image-alt", "toc", "about", "listing", "pagetitle"}
 
 # Old feed URL -> new feed URL (served with status 200, so the URL stays the same)
 FEED_REWRITES = {
@@ -146,6 +148,22 @@ def site_path(url: str, src_dir: str) -> str:
     return "/" + posixpath.normpath(posixpath.join(src_dir, url)).lstrip("./")
 
 
+def page_url(url: str, src_dir: str) -> str:
+    """Like site_path, but links to another .qmd/.md page become its new URL
+    (contact.qmd -> /contact/)."""
+    path = site_path(url, src_dir)
+    m = re.fullmatch(r"/(.+)\.(?:qmd|md)(#.*)?", path)
+    if not m:
+        return path
+    rel, frag = m.group(1), m.group(2) or ""
+    for g, t in SOURCES:
+        if Path(rel + ".qmd").match(g) or Path(rel + ".md").match(g):
+            target = t(Path(rel).stem)
+            new = posixpath.dirname(target) + "/" if target.endswith("_index.md") else target[:-3] + "/"
+            return "/" + new.lstrip("/") + frag
+    return path
+
+
 def parse_attrs(s: str) -> dict:
     """Parse a Pandoc attribute block body: #id .class key="value" key=value"""
     attrs: dict = {"classes": []}
@@ -174,6 +192,10 @@ def component_args(**kw) -> str:
             out.append(f"{k}={{{q}{v}{q}}}")
     return " ".join(out)
 
+
+# Empty divs that Quarto fills with a listing -> a marker the page template
+# replaces (content can't list other pages while it's being rendered).
+LISTING_DIVS = {"blog-listings": "<!-- latest-posts -->"}
 
 FENCE = re.compile(r"^[ \t]*(`{3,}|~{3,})")
 CODE_BLOCK = re.compile(r"^([ \t]*)(`{3,}|~{3,}).*?\n.*?^\1\2[ \t]*$", re.M | re.S)
@@ -272,18 +294,34 @@ def convert_prose(body: str, page: Page) -> str:
         caption, src, attrs = m.group(1), m.group(2), parse_attrs(m.group(3))
         return "{{ <figure %s /> }}" % component_args(
             src=site_path(src, src_dir),
-            alt=attrs.get("fig-alt") or caption,
+            # Alt text is plain text: drop Markdown emphasis from the caption.
+            alt=attrs.get("fig-alt") or re.sub(r"[*_`]+", "", caption).strip(),
             caption=caption,
             id=attrs.get("id"),
             align=attrs.get("fig-align"),
             gallery=attrs.get("data-gallery"),
         )
 
-    body = re.sub(r"!\[([^\]]*)\]\(([^)\s]+)\)\{([^}]*)\}", figure, body)
+    body = re.sub(r'!\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)\{([^}]*)\}', figure, body)
+
+    # Links with attributes ([text](url){.btn role="button"}) -> HTML links.
+    def attr_link(m):
+        text, url, attrs = m.group(1), page_url(m.group(2), src_dir), parse_attrs(m.group(3))
+        html = f'<a href="{url}"'
+        if attrs.get("id"):
+            html += f' id="{attrs["id"]}"'
+        if attrs["classes"]:
+            html += f' class="{" ".join(attrs["classes"])}"'
+        for k, v in attrs.items():
+            if k not in ("id", "classes"):
+                html += f' {k}="{v}"'
+        return html + f">{text}</a>"
+
+    body = re.sub(r"(?<!!)\[([^\]]+)\]\(([^)\s]+)\)\{([^}]*)\}", attr_link, body)
 
     # Remaining relative links and images (Markdown and raw HTML).
     body = re.sub(r"(\]\()([^)\s]+)",
-                  lambda m: m.group(1) + site_path(m.group(2), src_dir), body)
+                  lambda m: m.group(1) + page_url(m.group(2), src_dir), body)
     body = re.sub(r'((?:src|href)=")([^"]+)',
                   lambda m: m.group(1) + site_path(m.group(2), src_dir), body)
 
@@ -334,6 +372,10 @@ def convert_divs(body: str, warn) -> str:
                 out.append(ind + "{%% <callout %s> %%}" % component_args(type=callout, title=title))
                 stack.append(ind + "{% </callout> %}")
             else:
+                if attrs.get("id") in LISTING_DIVS:
+                    out.append(ind + LISTING_DIVS[attrs["id"]])
+                    stack.append("")
+                    continue
                 tag = "figure" if attrs.get("id", "").startswith("fig-") else "div"
                 cls = " ".join(attrs["classes"])
                 idattr = f' id="{attrs["id"]}"' if "id" in attrs else ""
@@ -344,7 +386,8 @@ def convert_divs(body: str, warn) -> str:
         if re.match(r"^[ \t]*:{3,}\s*$", line):
             if stack:
                 closing = stack.pop()
-                out += ([""] if not closing.strip().startswith("{%") else []) + [closing]
+                if closing:
+                    out += ([""] if not closing.strip().startswith("{%") else []) + [closing]
             else:
                 warn("unmatched ::: line")
             continue
@@ -373,7 +416,7 @@ def convert(src: Path, target: str) -> tuple[str, str, bool]:
     if unknown:
         sys.exit(f"{rel}: unhandled front matter keys {sorted(unknown)}")
 
-    top = {"title": fm.get("title") or src.stem}
+    top = {"title": fm.get("title") or fm.get("pagetitle") or src.stem}
     if fm.get("description"):
         top["description"] = str(fm["description"]).strip()
     if fm.get("draft"):
@@ -415,6 +458,8 @@ def convert(src: Path, target: str) -> tuple[str, str, bool]:
         if listing.get("image-placeholder"):
             extra["listing_placeholder"] = site_path(listing["image-placeholder"], page.src_dir)
 
+    # The homepage wraps everything in <div role="main">; templates provide <main>.
+    body = re.sub(r'\A(\s*)<div role="main">\n(.*)\n</div>\s*\Z', r"\1\2\n", body, flags=re.S)
     converted = convert_body(body, page)
     if page.mermaid:
         extra["mermaid"] = True

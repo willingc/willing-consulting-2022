@@ -234,9 +234,21 @@ PySplashLive, TIL, and `SECURITY.html`, which Quarto publishes by accident).
   Quarto. Checked on the live preview: old URLs 301 to new ones, old feed
   URLs work, CSP header applied, WebP thumbnails served.
 
+**Homepage**
+
+- `index.qmd` converts like any page (Markdown in `content/_index.md`, so
+  the homepage stays editable as Markdown). Links with attributes become
+  HTML links; `.qmd` links become the new URLs.
+- Page content can't list other pages while it renders, so the empty
+  `#blog-listings` div becomes a `<!-- latest-posts -->` marker that
+  `templates/index.html` replaces with cards.
+- Site-wide, to match Quarto: 17px base font and Quarto's heading sizes
+  (`_quarto-compat.scss`), underlined `h2`s, and `smart_punctuation`
+  (curly quotes, dashes from `--`/`---`).
+
 **Not done yet**
 
-Homepage hero and features, footer icons (inline SVG), syntax highlighting
+Footer icons (inline SVG), syntax highlighting
 (Zola 0.22+ `[markdown.highlighting]`), search (Pagefind), lightbox,
 replacing the 🔗 anchor icon, CI workflows
 (links.yml), and the production switch-over (`netlify.toml`, moving

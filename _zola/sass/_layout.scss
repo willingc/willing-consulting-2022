@@ -254,3 +254,17 @@ pre {
   border: 1px solid rgba(221, 221, 221, .65);
   border-radius: $border-radius;
 }
+
+// ---- Quarto's h2 underline (not on card titles, TOC, category list, About)
+h2 {
+  border-bottom: 1px solid #dee2e6;
+  padding-bottom: .5rem;
+}
+.toc h2, .category-cloud h2, .about-contents h2, .post-card h2.listing-title {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+// Homepage post cards: three wide columns
+.listing-grid-3 { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.listing-reading-time { font-size: .9rem; color: $gray-600; margin: .2rem 0 0; }

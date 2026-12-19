@@ -17,6 +17,8 @@ paths = "safe"
 
 [markdown]
 lazy_async_image = true
+# Curly quotes and dashes (--, ---), as Quarto/Pandoc produce.
+smart_punctuation = true
 
 [extra]
 logo = "/images/willing-horizontal-320-77.png"

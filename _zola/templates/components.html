@@ -29,19 +29,21 @@
   <img src="{{ img.url | safe }}" width="{{ img.width }}" height="{{ img.height }}" alt="{{ alt }}" fetchpriority="high">
 {%- endcomponent header_image %}
 
-{#- Card for a post in a listing. Card titles are <h2> (heading order). -#}
-{% component post_card(p) -%}
+{#- Card for a post in a listing. Card titles are <h2> (heading order).
+    home=true: homepage style (reading time, no category chips). -#}
+{% component post_card(p, home: bool = false) -%}
   <article class="card post-card">
     <a href="{{ p.permalink | safe }}" class="post-card-link">
       {%- if p.extra.image is defined %}{{ <card_image url={p.extra.image} alt={p.extra.image_alt or ""} /> }}{% endif %}
       <div class="card-body">
         <h2 class="listing-title">{{ p.title }}</h2>
         {%- if p.extra.subtitle is defined %}<p class="listing-subtitle">{{ p.extra.subtitle }}</p>{% endif %}
+        {%- if home %}<p class="listing-reading-time">{{ p.reading_time }} min</p>{% endif %}
         {%- if p.description %}<p class="listing-description">{{ p.description }}</p>{% endif %}
       </div>
     </a>
     <div class="card-footer">
-      {%- if p.taxonomies.categories is defined %}
+      {%- if not home and p.taxonomies.categories is defined %}
       <ul class="listing-categories list-unstyled" aria-label="Categories">
         {%- for c in p.taxonomies.categories %}
         <li><a class="listing-category" href="{{ get_taxonomy_url(kind='categories', term=c) | safe }}">{{ c }}</a></li>
@@ -99,7 +101,7 @@
   <a href="{{ src }}"{% if gallery %} data-gallery="{{ gallery }}"{% endif %}>
     <img src="{{ url | safe }}" alt="{{ alt or caption }}"{% if w %} width="{{ w }}" height="{{ h }}"{% endif %} loading="lazy" decoding="async">
   </a>
-  {%- if caption %}<figcaption>{{ caption }}</figcaption>{% endif %}
+  {%- if caption %}<figcaption>{{ caption | markdown(inline=true) | safe }}</figcaption>{% endif %}
 </figure>
 {%- endcomponent figure %}
 
