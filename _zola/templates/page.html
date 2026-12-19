@@ -1,10 +1,12 @@
 {% extends "base.html" %}
 
 {% block content %}
+{#- Blog and TIL posts get the header image and previous/next links. #}
+{%- set is_post = page.path is starting_with(pat="/blog/posts/") or page.path is starting_with(pat="/til/") %}
 <article class="post">
   <header class="title-block">
     <div class="title-block-inner">
-      {%- if page.extra.image is defined %}
+      {%- if page.extra.image is defined and page.path is starting_with(pat="/blog/posts/") %}
       <div class="title-thumbnail">{{ <header_image url={page.extra.image} alt={page.extra.image_alt or ""} /> }}</div>
       {%- endif %}
       <h1 class="title">{{ page.title }}</h1>
@@ -25,7 +27,7 @@
   </header>
 
   <div class="post-body">
-    {%- if page.toc | length > 1 or (page.toc | length == 1 and page.toc[0].children | length > 0) %}
+    {%- if not (page.extra.toc is defined and page.extra.toc == false) and (page.toc | length > 1 or (page.toc | length == 1 and page.toc[0].children | length > 0)) %}
     <nav class="toc" aria-labelledby="toc-title">
       <h2 id="toc-title">On this page</h2>
       <ul>
@@ -45,7 +47,7 @@
     </div>
   </div>
 
-  {%- if page.lower or page.higher %}
+  {%- if is_post and (page.lower or page.higher) %}
   <nav class="page-navigation" aria-label="More posts">
     {%- if page.higher %}<a class="nav-newer" href="{{ page.higher.permalink | safe }}"><span>Newer</span> {{ page.higher.title }}</a>{% endif %}
     {%- if page.lower %}<a class="nav-older" href="{{ page.lower.permalink | safe }}"><span>Older</span> {{ page.lower.title }}</a>{% endif %}
@@ -53,3 +55,10 @@
   {%- endif %}
 </article>
 {% endblock content %}
+
+{% block scripts %}
+{%- if page.extra.mermaid is defined %}
+<script src="/js/mermaid.min.js" defer></script>
+<script src="/js/mermaid-init.js" defer></script>
+{%- endif %}
+{% endblock scripts %}

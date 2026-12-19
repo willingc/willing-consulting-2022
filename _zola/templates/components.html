@@ -102,3 +102,16 @@
   {%- if caption %}<figcaption>{{ caption }}</figcaption>{% endif %}
 </figure>
 {%- endcomponent figure %}
+
+{#- {% <mermaid id="fig-x" caption="..."> %} flowchart LR ... {% </mermaid> %}
+    The page also needs extra.mermaid = true (the converter sets it) so
+    page.html loads the self-hosted mermaid script. Blank lines are removed
+    so the Markdown parser keeps the block together. -#}
+{% component mermaid(id: string = "", caption: string = "") -%}
+<figure{% if id %} id="{{ id }}"{% endif %} class="figure mermaid-figure"><pre class="mermaid">{{ body | trim | replace(from="\n\n", to="\n") }}</pre>{% if caption %}<figcaption>{{ caption }}</figcaption>{% endif %}</figure>
+{%- endcomponent mermaid %}
+
+{#- {{ <kbd keys="Option-Y" /> }} -#}
+{% component kbd(keys: string) -%}
+<kbd>{{ keys }}</kbd>
+{%- endcomponent kbd %}

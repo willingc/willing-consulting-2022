@@ -213,9 +213,31 @@ PySplashLive, TIL, and `SECURITY.html`, which Quarto publishes by accident).
 - Builds take under a second for 44 posts, including image processing
   (cached after the first run).
 
+**Second round: all pages converted**
+
+- All 68 pages convert (blog, About and its 4 pages, Speaking, Contact,
+  PySplashLive, TIL). URL check: 77 of 78 old URLs work (5 direct, 72 via
+  redirect, 0 broken). The only one left is `/SECURITY.html`, which Quarto
+  publishes by accident.
+- Julia TIL page: code cells become plain code blocks plus the frozen SVG
+  plots from `_freeze/` (copied to `static/figures/`), with numbered
+  `@fig-` links. No Julia needed to build.
+- Mermaid: `mermaid` component plus Quarto's bundled `mermaid.min.js`
+  (11.12.0), loaded only on pages with diagrams.
+- About page: `about.html` template (photo, links, bio, cards for the 4
+  About pages). TIL: `til.html` table with its own feed.
+- Quarto's Bootstrap layer set a few values the site depends on (inline
+  code colors, border radius); those are copied into
+  `sass/_quarto-compat.scss`.
+- Deploy Previews build the Zola site (`[context.deploy-preview]` in
+  `netlify.toml`, `scripts/netlify_build.sh`); production still builds
+  Quarto. Checked on the live preview: old URLs 301 to new ones, old feed
+  URLs work, CSP header applied, WebP thumbnails served.
+
 **Not done yet**
 
-Homepage hero and features, About/Speaking/Contact/PySplashLive/TIL pages,
-footer icons (inline SVG), search (Pagefind), lightbox, mermaid and the
-Julia TIL page, replacing the 🔗 anchor icon, `netlify.toml` and CSP
-changes, and a Deploy Preview check.
+Homepage hero and features, footer icons (inline SVG), syntax highlighting
+(Zola 0.22+ `[markdown.highlighting]`), search (Pagefind), lightbox,
+replacing the 🔗 anchor icon, `/SECURITY.html` decision, CI workflows
+(links.yml), and the production switch-over (`netlify.toml`, moving
+`_zola/` to the root, cleanup).

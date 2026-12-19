@@ -2,11 +2,11 @@
 # requires-python = ">=3.11"
 # dependencies = ["pyyaml>=6"]
 # ///
-"""Convert Quarto .qmd pages into Zola content, and write Netlify redirects.
+"""Convert the Quarto site's pages into Zola content, and write Netlify redirects.
 
-Proof-of-concept scope: blog posts only (blog/posts/*.qmd). Re-run after
-editing a .qmd file; the generated files under _zola/content/blog/posts/ are
-overwritten.
+Re-run after editing a .qmd file; generated files under _zola/content/ are
+overwritten (the hand-written content/_index.md and content/blog/ section
+files are not touched).
 
     uv run _zola/scripts/convert_content.py
 
@@ -15,18 +15,23 @@ What it does to each page:
 * Front matter: YAML -> TOML. Categories/tags go under [taxonomies];
   image, image-alt and subtitle go under [extra]. Unknown keys stop the
   script so nothing is dropped silently (add them to DROP or handle them).
-* `slug` is set to the old filename stem. Zola would otherwise strip the
-  date prefix (2013-02-05-foo -> foo) and change every URL.
+* Pages get `slug` = the old filename stem. Zola would otherwise strip a
+  date prefix (2013-02-05-foo -> foo) and change the URL.
 * Relative links/images (../../static/...) become root-absolute
-  (/static/...). Zola publishes pages as /blog/posts/slug/ (one level deeper
-  than Quarto's slug.html), so relative paths would break.
-* Quarto syntax -> Zola (Tera v2) components: images with {attributes} -> figure(),
-  youtube, gist, ::: callouts -> callout; other ::: divs -> <div>.
+  (/static/...). Zola publishes pages one level deeper than Quarto
+  (/blog/posts/slug/ vs slug.html), so relative paths would break.
+* Quarto syntax -> Zola (Tera v2) components: images with {attributes} ->
+  figure, youtube, gist, kbd, ::: callouts -> callout, ```{mermaid} ->
+  mermaid, ```{=html} -> raw HTML, other ::: divs -> <div> (or <figure>
+  for #fig- ids).
+* Executable cells (```{julia} etc.) become plain code blocks. Figures they
+  produced are taken from Quarto's _freeze/ outputs (copied to
+  _zola/static/figures/), so the language isn't needed at build time.
+  @fig-... references become numbered links.
 
 It also writes _zola/static/_redirects: one 301 per page from the old
-/blog/posts/<stem>.html URL to the new /blog/posts/<slug>/ URL (Netlify
-splats can't match a ".html" suffix), plus 200 rewrites that keep the old
-feed URLs working.
+Quarto URL (/x/y.html) to the new one (/x/y/), since Netlify splats can't
+match a ".html" suffix, plus 200 rewrites that keep the old feed URLs.
 """
 
 from __future__ import annotations
@@ -35,6 +40,7 @@ import datetime as dt
 import json
 import posixpath
 import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -43,14 +49,37 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]  # repository root
 ZOLA = ROOT / "_zola"
 CONTENT = ZOLA / "content"
+FIGURES = ZOLA / "static" / "figures"  # frozen outputs of executable cells
 
-# Source glob (relative to ROOT) -> Zola section directory (relative to content/)
-SOURCES = {
-    "blog/posts/*.qmd": "blog/posts",
+# Source glob (relative to ROOT) -> Zola content path, given the file stem.
+# Files that become section index pages (_index.md) get SECTIONS settings.
+SOURCES = [
+    ("blog/posts/*.qmd", lambda s: f"blog/posts/{s}.md"),
+    ("about.qmd", lambda s: "about/_index.md"),
+    ("about/*.qmd", lambda s: f"about/{s}.md"),
+    ("speaking.qmd", lambda s: "speaking/_index.md"),
+    ("speaking/*.md", lambda s: f"speaking/{s}.md"),
+    ("contact.qmd", lambda s: "contact.md"),
+    ("pysplashlive.qmd", lambda s: "pysplashlive.md"),
+    ("til/index.qmd", lambda s: "til/_index.md"),
+    ("til/*.qmd", lambda s: f"til/{s}.md"),
+    ("til/*.md", lambda s: f"til/{s}.md"),
+]
+SKIP = {"til/index.qmd"}  # matched by til/*.qmd too; converted once, as a section
+
+# Settings for generated section index pages (Zola section front matter).
+SECTIONS = {
+    "about/_index.md": {"template": "about.html", "sort_by": "title"},
+    "speaking/_index.md": {"template": "section.html", "insert_anchor_links": "right"},
+    "til/_index.md": {"template": "til.html", "sort_by": "date", "generate_feeds": True,
+                      "insert_anchor_links": "right"},
 }
 
-# Quarto-only keys with no Zola equivalent.
-DROP = {"format", "toc-expand", "html-math-method", "execute", "jupyter", "editor"}
+# Quarto-only keys with no Zola equivalent (layout is decided by templates).
+DROP = {"format", "toc-expand", "html-math-method", "execute", "jupyter", "editor",
+        "sidebar", "hide-description"}
+KNOWN = {"title", "subtitle", "description", "date", "draft", "author",
+         "categories", "tags", "image", "image-alt", "toc", "about", "listing"}
 
 # Old feed URL -> new feed URL (served with status 200, so the URL stays the same)
 FEED_REWRITES = {
@@ -58,6 +87,7 @@ FEED_REWRITES = {
     "/blog/index.xml": "/blog/posts/rss.xml",
     "/blog/index-posts.xml": "/blog/posts/rss.xml",
     "/blog/index-python.xml": "/categories/python/rss.xml",
+    "/til/index.xml": "/til/rss.xml",
 }
 
 
@@ -72,6 +102,8 @@ def toml_value(v) -> str:
         return str(v)
     if isinstance(v, list):
         return "[" + ", ".join(toml_value(x) for x in v) + "]"
+    if isinstance(v, dict):
+        return "{ " + ", ".join(f"{k} = {toml_value(x)}" for k, x in v.items()) + " }"
     # JSON string escaping is valid in TOML basic strings.
     return json.dumps(str(v), ensure_ascii=False)
 
@@ -87,6 +119,12 @@ def toml_front_matter(top: dict, tables: dict[str, dict]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def as_list(v) -> list:
+    if v is None:
+        return []
+    return [str(x) for x in (v if isinstance(v, list) else [v])]
+
+
 def parse_date(v, rel) -> dt.date | dt.datetime:
     """YAML dates pass through. Quarto also accepts US-style "M/D/YYYY"
     strings, which Zola rejects; convert those to real dates."""
@@ -99,19 +137,13 @@ def parse_date(v, rel) -> dt.date | dt.datetime:
     sys.exit(f"{rel}: unrecognized date {v!r}")
 
 
-def as_list(v) -> list:
-    if v is None:
-        return []
-    return [str(x) for x in (v if isinstance(v, list) else [v])]
-
-
 # ----------------------------------------------------------------- body text
 
 def site_path(url: str, src_dir: str) -> str:
     """Make a relative URL root-absolute, resolved from the source page's dir."""
     if re.match(r"^([a-z]+:|/|#|mailto:)", url):
         return url
-    return "/" + posixpath.normpath(posixpath.join(src_dir, url))
+    return "/" + posixpath.normpath(posixpath.join(src_dir, url)).lstrip("./")
 
 
 def parse_attrs(s: str) -> dict:
@@ -145,20 +177,97 @@ def component_args(**kw) -> str:
 
 FENCE = re.compile(r"^[ \t]*(`{3,}|~{3,})")
 CODE_BLOCK = re.compile(r"^([ \t]*)(`{3,}|~{3,}).*?\n.*?^\1\2[ \t]*$", re.M | re.S)
+CELL = re.compile(r"^```\{([=\w][\w-]*)\}[ \t]*\n(.*?)^```[ \t]*$", re.M | re.S)
 
 
-def convert_body(body: str, src_dir: str, warn) -> str:
+class Page:
+    """Per-page state collected while converting the body."""
+
+    def __init__(self, rel: Path, warn):
+        self.rel, self.warn = rel, warn
+        self.src_dir = str(rel.parent) if str(rel.parent) != "." else ""
+        self.figures: dict[str, int] = {}  # figure label -> number
+        self.mermaid = False
+
+    def figure_id(self, label: str) -> str:
+        """Number a figure; make duplicate labels unique (Quarto warns on them)."""
+        lab, n = label, 2
+        while lab in self.figures:
+            lab, n = f"{label}-{n}", n + 1
+        self.figures[lab] = len(self.figures) + 1
+        return lab
+
+
+def cell_options(code: str, prefix: str) -> tuple[dict, str]:
+    """Split Quarto cell options (#| or %%| lines, YAML) from the code."""
+    opts, rest = [], []
+    for line in code.split("\n"):
+        if line.startswith(prefix):
+            opts.append(line[len(prefix):].removeprefix(" "))
+        else:
+            rest.append(line)
+    return (yaml.safe_load("\n".join(opts)) or {}), "\n".join(rest).strip("\n")
+
+
+def convert_cells(body: str, page: Page) -> str:
+    """```{lang} cells: raw HTML, mermaid, and executable code."""
+    def cell(m):
+        lang, code = m.group(1), m.group(2)
+        if lang == "=html":
+            return code.rstrip("\n")
+        if lang == "mermaid":
+            opts, code = cell_options(code, "%%|")
+            page.mermaid = True
+            fid = page.figure_id(opts["label"]) if opts.get("label") else ""
+            args = component_args(id=fid, caption=str(opts.get("fig-cap", "")).strip())
+            return "{%% <mermaid %s> %%}\n%s\n{%% </mermaid> %%}" % (args, code)
+        # Executable code: show the code; take any figure from _freeze/.
+        opts, code = cell_options(code, "#|")
+        out = f"```{lang}\n{code}\n```"
+        label = opts.get("label")
+        if label:
+            stem = page.rel.with_suffix("")
+            frozen = sorted((ROOT / "_freeze" / stem / "figure-html").glob(f"{label}-output-*"))
+            if frozen:
+                fid = page.figure_id(label)
+                dest = FIGURES / stem / frozen[0].name
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(frozen[0], dest)
+                cap = f"Figure {page.figures[fid]}: {opts.get('fig-cap', '')}".rstrip(": ")
+                out += "\n\n{{ <figure %s /> }}" % component_args(
+                    src=f"/figures/{stem.as_posix()}/{frozen[0].name}",
+                    alt=opts.get("fig-alt") or opts.get("fig-cap") or label,
+                    caption=cap, id=fid)
+            else:
+                page.warn(f"no frozen output for cell {label}")
+        return out
+
+    body = CELL.sub(cell, body)
+    # @fig-x cross-references -> numbered links
+    def ref(m):
+        n = page.figures.get(m.group(1))
+        if n is None:
+            page.warn(f"unresolved reference @{m.group(1)}")
+            return m.group(0)
+        return f"[Figure {n}](#{m.group(1)})"
+    return re.sub(r"@(fig-[\w-]+)", ref, body)
+
+
+def convert_body(body: str, page: Page) -> str:
     """Convert Quarto syntax in prose, leaving fenced code blocks untouched."""
+    body = convert_cells(body, page)
     parts, pos = [], 0
     for m in CODE_BLOCK.finditer(body):
-        parts += [convert_prose(body[pos:m.start()], src_dir, warn), m.group(0)]
+        parts += [convert_prose(body[pos:m.start()], page), m.group(0)]
         pos = m.end()
-    parts.append(convert_prose(body[pos:], src_dir, warn))
-    return convert_divs("".join(parts), warn)
+    parts.append(convert_prose(body[pos:], page))
+    return convert_divs("".join(parts), page.warn)
 
 
-def convert_prose(body: str, src_dir: str, warn) -> str:
-    # Images with attributes -> figure shortcode.
+def convert_prose(body: str, page: Page) -> str:
+    src_dir = page.src_dir
+
+    # Images with attributes -> figure component.
     def figure(m):
         caption, src, attrs = m.group(1), m.group(2), parse_attrs(m.group(3))
         return "{{ <figure %s /> }}" % component_args(
@@ -183,16 +292,17 @@ def convert_prose(body: str, src_dir: str, warn) -> str:
                   lambda m: '{{ <youtube id="%s" /> }}' % m.group(1), body)
     body = re.sub(r"\{\{<\s*gist\s+(\S+)\s+(\S+)\s*>\}\}",
                   lambda m: '{{ <gist user="%s" id="%s" /> }}' % m.groups(), body)
+    # {{< kbd Ctrl-C >}} or {{< kbd mac=Option-Y win=Alt-Y >}}: show the first keys given.
+    body = re.sub(r"\{\{<\s*kbd\s+(?:\w+=)?(\S+?)(?:\s+[^>]*)?\s*>\}\}",
+                  lambda m: '{{ <kbd keys="%s" /> }}' % m.group(1), body)
     for left in re.findall(r"\{\{<[^>]*>\}\}", body):
-        warn(f"unconverted shortcode {left}")
+        page.warn(f"unconverted shortcode {left}")
     return body
 
 
 def convert_divs(body: str, warn) -> str:
-    """Pandoc fenced divs -> callout shortcode or <div>, skipping code blocks.
-
-    A stack tracks what each closing ::: should become (divs can nest).
-    """
+    """Pandoc fenced divs -> callout component, <figure> or <div>, skipping
+    code blocks. A stack tracks what each closing ::: becomes (divs nest)."""
     out, stack, fence = [], [], None
     lines = body.split("\n")
     i = 0
@@ -224,16 +334,17 @@ def convert_divs(body: str, warn) -> str:
                 out.append(ind + "{%% <callout %s> %%}" % component_args(type=callout, title=title))
                 stack.append(ind + "{% </callout> %}")
             else:
+                tag = "figure" if attrs.get("id", "").startswith("fig-") else "div"
                 cls = " ".join(attrs["classes"])
                 idattr = f' id="{attrs["id"]}"' if "id" in attrs else ""
                 clsattr = f' class="{cls}"' if cls else ""
-                out += [f"{ind}<div{idattr}{clsattr}>", ""]
-                stack.append(ind + "</div>")
+                out += [f"{ind}<{tag}{idattr}{clsattr}>", ""]
+                stack.append(f"{ind}</{tag}>")
             continue
         if re.match(r"^[ \t]*:{3,}\s*$", line):
             if stack:
                 closing = stack.pop()
-                out += ([""] if closing.strip() == "</div>" else []) + [closing]
+                out += ([""] if not closing.strip().startswith("{%") else []) + [closing]
             else:
                 warn("unmatched ::: line")
             continue
@@ -245,10 +356,12 @@ def convert_divs(body: str, warn) -> str:
 
 # ------------------------------------------------------------------ pages
 
-def convert(src: Path, section: str) -> tuple[str, str, bool]:
+def convert(src: Path, target: str) -> tuple[str, str, bool]:
     """Convert one page. Returns (old URL, new URL, draft)."""
     rel = src.relative_to(ROOT)
     warn = lambda msg: print(f"  warning: {rel}: {msg}", file=sys.stderr)
+    page = Page(rel, warn)
+    is_section = target.endswith("_index.md")
 
     text = src.read_text(encoding="utf-8")
     m = re.match(r"^---\n(.*?)\n---\n?(.*)$", text, re.S)
@@ -256,53 +369,80 @@ def convert(src: Path, section: str) -> tuple[str, str, bool]:
         sys.exit(f"{rel}: no YAML front matter")
     fm, body = yaml.safe_load(m.group(1)) or {}, m.group(2)
 
-    unknown = set(fm) - DROP - {
-        "title", "subtitle", "description", "date", "draft", "author",
-        "categories", "tags", "image", "image-alt",
-    }
+    unknown = set(fm) - DROP - KNOWN
     if unknown:
         sys.exit(f"{rel}: unhandled front matter keys {sorted(unknown)}")
 
-    slug = src.stem
-    top = {"title": fm.get("title") or slug}
+    top = {"title": fm.get("title") or src.stem}
     if fm.get("description"):
-        top["description"] = fm["description"]
-    if fm.get("date"):
-        top["date"] = parse_date(fm["date"], rel)
+        top["description"] = str(fm["description"]).strip()
     if fm.get("draft"):
         top["draft"] = True
-    top["slug"] = slug
-    if fm.get("author"):
-        top["authors"] = as_list(fm["author"])
+    extra, taxonomies = {}, {}
+    if is_section:
+        top.update(SECTIONS.get(target, {}))
+    else:
+        if fm.get("date"):
+            top["date"] = parse_date(fm["date"], rel)
+        top["slug"] = src.stem
+        if fm.get("author"):
+            top["authors"] = as_list(fm["author"])
+        taxonomies = {k: as_list(fm.get(k)) for k in ("categories", "tags") if as_list(fm.get(k))}
+    if is_section and (fm.get("categories") or fm.get("tags") or fm.get("date")):
+        warn("sections can't have categories, tags or a date; dropped")
 
-    taxonomies = {k: as_list(fm.get(k)) for k in ("categories", "tags") if as_list(fm.get(k))}
-    extra = {}
     if fm.get("subtitle"):
         extra["subtitle"] = fm["subtitle"]
     if fm.get("image"):
-        extra["image"] = site_path(fm["image"], str(rel.parent))
+        extra["image"] = site_path(fm["image"], page.src_dir)
     if fm.get("image-alt"):
         extra["image_alt"] = fm["image-alt"]
+    if fm.get("toc") is False:
+        extra["toc"] = False
+    if about := fm.get("about"):  # Quarto "about" page template
+        if about.get("image"):
+            extra["about_image"] = site_path(about["image"], page.src_dir)
+        if about.get("links"):
+            extra["links"] = [{k: v for k, v in link.items() if k in ("icon", "text", "href")}
+                              for link in about["links"]]
+    listing = fm.get("listing")
+    if isinstance(listing, dict) and isinstance(listing.get("contents"), list):
+        # An explicit list of pages -> Zola content paths, for the template.
+        extra["listing"] = [
+            next(t(Path(c).stem) for g, t in SOURCES if Path(c).match(g))
+            for c in listing["contents"]
+        ]
+        if listing.get("image-placeholder"):
+            extra["listing_placeholder"] = site_path(listing["image-placeholder"], page.src_dir)
 
-    out = CONTENT / section / f"{src.stem}.md"
+    converted = convert_body(body, page)
+    if page.mermaid:
+        extra["mermaid"] = True
+
+    out = CONTENT / target
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(
-        toml_front_matter(top, {"taxonomies": taxonomies, "extra": extra})
-        + convert_body(body, str(rel.parent), warn),
+        toml_front_matter(top, {"taxonomies": taxonomies, "extra": extra}) + converted,
         encoding="utf-8",
     )
-    old_url = "/" + str(rel.with_suffix(".html"))
-    return old_url, f"/{section}/{slug}/", bool(fm.get("draft"))
+    old_url = "/" + rel.with_suffix(".html").as_posix()
+    new_url = "/" + (posixpath.dirname(target) + "/" if is_section
+                     else target.removesuffix(".md") + "/").lstrip("/")
+    return old_url, new_url, bool(fm.get("draft"))
 
 
 def main() -> None:
-    redirects = []
-    count = 0
-    for pattern, section in SOURCES.items():
+    redirects, count, seen = [], 0, set()
+    for pattern, target in SOURCES:
         for src in sorted(ROOT.glob(pattern)):
-            old, new, draft = convert(src, section)
+            rel = src.relative_to(ROOT).as_posix()
+            if rel in seen or (rel in SKIP and pattern != rel):
+                continue
+            seen.add(rel)
+            old, new, draft = convert(src, target(src.stem))
             count += 1
-            if not draft:
+            # /til/index.html is still served directly by /til/; no redirect.
+            if not draft and old != new + "index.html":
                 redirects.append(f"{old}  {new}  301")
 
     lines = [

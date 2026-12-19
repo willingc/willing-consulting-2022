@@ -1,0 +1,8 @@
+// Values Quarto's own Bootstrap layer (_bootstrap-variables.scss) set for the
+// current site. That layer depends on Quarto-only Sass functions, so the few
+// values the site's look depends on are copied here instead. Checked against
+// the production CSS (_site/site_libs/bootstrap/bootstrap-*.min.css).
+
+$code-bg: #f8f9fa !default;     // inline code background (Bootstrap: black text-emphasis)
+$code-color: #7d12ba !default;  // inline code text
+$border-radius: .25rem !default;

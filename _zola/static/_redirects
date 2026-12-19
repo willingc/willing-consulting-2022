@@ -5,6 +5,7 @@
 /blog/index.xml  /blog/posts/rss.xml  200
 /blog/index-posts.xml  /blog/posts/rss.xml  200
 /blog/index-python.xml  /categories/python/rss.xml  200
+/til/index.xml  /til/rss.xml  200
 
 # Old page URLs (Quarto, .html) -> Zola pretty URLs.
 /blog/posts/2013-02-05-using-senses-to-guide-yourself-through-the-fog.html  /blog/posts/2013-02-05-using-senses-to-guide-yourself-through-the-fog/  301
@@ -51,3 +52,26 @@
 /blog/posts/2024-11-19-napari-container.html  /blog/posts/2024-11-19-napari-container/  301
 /blog/posts/2025-05-29_napari_remote_gpu.html  /blog/posts/2025-05-29_napari_remote_gpu/  301
 /blog/posts/2026-05-24_pycon_ai.html  /blog/posts/2026-05-24_pycon_ai/  301
+/about.html  /about/  301
+/about/about-award.html  /about/about-award/  301
+/about/about-bios.html  /about/about-bios/  301
+/about/about-podcasts.html  /about/about-podcasts/  301
+/about/about-press.html  /about/about-press/  301
+/speaking.html  /speaking/  301
+/speaking/talks-title.html  /speaking/talks-title/  301
+/contact.html  /contact/  301
+/pysplashlive.html  /pysplashlive/  301
+/til/ai-ethics.html  /til/ai-ethics/  301
+/til/ai-security.html  /til/ai-security/  301
+/til/book-generative-dl.html  /til/book-generative-dl/  301
+/til/containers.html  /til/containers/  301
+/til/images.html  /til/images/  301
+/til/julia.html  /til/julia/  301
+/til/papers-to-read.html  /til/papers-to-read/  301
+/til/podcasts.html  /til/podcasts/  301
+/til/qt-start.html  /til/qt-start/  301
+/til/quarto-markdown.html  /til/quarto-markdown/  301
+/til/raising-hand-zoom.html  /til/raising-hand-zoom/  301
+/til/repo-review.html  /til/repo-review/  301
+/til/sequoia-tips.html  /til/sequoia-tips/  301
+/til/nvchad.html  /til/nvchad/  301

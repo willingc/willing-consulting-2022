@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{#- About page: like Quarto's "solana" about template (photo and links beside
+    the text), followed by cards for the pages in extra.listing. -#}
+{% block content %}
+<article class="about">
+  <div class="about-entity">
+    {%- if section.extra.about_image is defined %}
+    {%- set meta = get_image_metadata(path="static" ~ section.extra.about_image) %}
+    <img class="about-image" src="{{ section.extra.about_image }}" alt="Photo of {{ section.title }}" width="{{ meta.width }}" height="{{ meta.height }}">
+    {%- endif %}
+    <div class="about-contents">
+      <h1 class="title">{{ section.title }}</h1>
+      {%- if section.extra.links is defined %}
+      <ul class="about-links list-unstyled">
+        {%- for link in section.extra.links %}
+        <li><a class="btn btn-outline-primary btn-sm" href="{{ link.href }}">{{ link.text }}</a></li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+      <div class="content">{{ section.content | safe }}</div>
+    </div>
+  </div>
+
+  {%- if section.extra.listing is defined %}
+  <div class="listing-grid about-listing">
+    {%- for path in section.extra.listing %}
+    {%- set p = get_page(path=path) %}
+    {%- set image = p.extra.image or (section.extra.listing_placeholder or "") %}
+    <article class="card post-card">
+      <a href="{{ p.permalink | safe }}" class="post-card-link">
+        {%- if image %}{{ <card_image url={image} alt={p.extra.image_alt or ""} /> }}{% endif %}
+        <div class="card-body">
+          <h2 class="listing-title">{{ p.title }}</h2>
+          {%- if p.description %}<p class="listing-description">{{ p.description }}</p>{% endif %}
+        </div>
+      </a>
+    </article>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+</article>
+{% endblock content %}

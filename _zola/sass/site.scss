@@ -3,6 +3,7 @@
 
 // 1. Variable defaults: ours first, so they win over Simplex's !default values.
 @import "wilcon-defaults";
+@import "quarto-compat";
 @import "vendor/simplex-defaults";
 
 // 2. Bootstrap configuration

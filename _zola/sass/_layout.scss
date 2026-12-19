@@ -219,3 +219,38 @@ main {
   margin: 0;
   a { margin: 0 4px; }
 }
+
+// ---- About page (like Quarto's "solana" template)
+.about-entity {
+  display: grid;
+  gap: 2rem;
+  margin: 2rem 0;
+}
+@media (min-width: 768px) {
+  .about-entity { grid-template-columns: 250px minmax(0, 1fr); }
+}
+.about-image {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+.about-links {
+  display: flex;
+  gap: .5rem;
+  margin: 1rem 0;
+}
+.about-listing { margin-top: 2rem; }
+
+// ---- TIL table and mermaid diagrams
+.til-table { max-width: 800px; }
+.til-table td:first-child { white-space: nowrap; width: 8rem; }
+.mermaid-figure pre.mermaid { background: none; text-align: center; }
+kbd { background: $gray-800; }
+
+// ---- Code blocks (matching Quarto's div.sourceCode look)
+pre {
+  padding: .4em .6em;
+  background-color: rgba(221, 221, 221, .65);
+  border: 1px solid rgba(221, 221, 221, .65);
+  border-radius: $border-radius;
+}
