@@ -29,7 +29,7 @@ copyright = "2013-2026, Carol Willing."
 
 # Navbar. Items with `menu` become dropdowns.
 nav = [
-  { text = "Home", url = "/" },
+  { text = "Home", url = "/", icon = "house-door-fill" },
   { text = "About", menu = [
     { text = "About Carol", url = "/about/" },
     { text = "Awards", url = "/about/about-award/" },
@@ -47,10 +47,17 @@ nav = [
   { text = "Contact", url = "/contact/" },
 ]
 
+# Footer icons. `label` is read by screen readers (the icon is decorative).
 social = [
-  { text = "LinkedIn", url = "https://www.linkedin.com/in/carolwilling/" },
-  { text = "Mastodon", url = "https://hachyderm.io/web/@willingc" },
-  { text = "Bluesky", url = "https://bsky.app/profile/willingc.bsky.social" },
-  { text = "GitHub", url = "https://github.com/willingc" },
-  { text = "RSS", url = "/index.xml" },
+  { icon = "linkedin", label = "Carol Willing on LinkedIn", url = "https://www.linkedin.com/in/carolwilling/" },
+  { icon = "mastodon", label = "Carol Willing on Mastodon", url = "https://hachyderm.io/web/@willingc" },
+  { icon = "bluesky", label = "Carol Willing on Bluesky", url = "https://bsky.app/profile/willingc.bsky.social" },
+  { icon = "rss", label = "Carol Willing Blog RSS", url = "/index.xml" },
 ]
+github = "https://github.com/willingc"
+
+# Syntax highlighting (Giallo, Zola 0.22+). Colors are inline styles, which
+# the CSP allows (style-src 'unsafe-inline'); the block background comes
+# from sass/_layout.scss to match Quarto.
+[markdown.highlighting]
+theme = "github-light"

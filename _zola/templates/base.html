@@ -39,6 +39,10 @@
   <link rel="stylesheet" href="{{ get_url(path='site.css', cachebust=true) | safe }}">
   <script src="/js/bootstrap.min.js" defer></script>
   {% include "partials/plausible.html" %}
+  {#- Lightbox only on pages whose content has images. #}
+  {%- set body_html = page.content if page is defined else (section.content if section is defined else "") %}
+  {%- set lightbox = body_html is containing(pat="<img") %}
+  {%- if lightbox %}<link rel="stylesheet" href="/css/glightbox.min.css">{% endif %}
   {%- block head %}{% endblock head %}
 </head>
 <body>
@@ -70,10 +74,20 @@
             {%- else %}
             {%- set active = current_path is defined and (current_path == item.url or (item.url != "/" and current_path is starting_with(pat=item.url))) %}
             <li class="nav-item">
-              <a class="nav-link{% if active %} active{% endif %}" href="{{ item.url }}"{% if active %} aria-current="page"{% endif %}>{{ item.text }}</a>
+              <a class="nav-link{% if active %} active{% endif %}" href="{{ item.url }}"{% if active %} aria-current="page"{% endif %}>{% if item.icon is defined %}<i class="bi bi-{{ item.icon }}" aria-hidden="true"></i> {% endif %}{{ item.text }}</a>
             </li>
             {%- endif %}
           {%- endfor %}
+          </ul>
+          <form class="navbar-search" action="/search/" method="get" role="search">
+            <label for="navbar-search-input" class="visually-hidden">Search</label>
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <input id="navbar-search-input" class="form-control form-control-sm" type="search" name="q" placeholder="Search">
+          </form>
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link" href="{{ config.extra.github }}"><i class="bi bi-github" aria-hidden="true"></i><span class="visually-hidden">Carol Willing on GitHub</span></a>
+            </li>
           </ul>
         </div>
       </div>
@@ -88,11 +102,15 @@
     <div class="nav-footer-left">{{ config.extra.copyright }}</div>
     <ul class="nav-footer-center list-unstyled">
       {%- for item in config.extra.social %}
-      <li><a href="{{ item.url }}">{{ item.text }}</a></li>
+      <li><a href="{{ item.url }}"><i class="bi bi-{{ item.icon }}" aria-hidden="true"></i><span class="visually-hidden">{{ item.label }}</span></a></li>
       {%- endfor %}
     </ul>
     <div class="nav-footer-right">Built with <a href="https://www.getzola.org/">Zola</a>.</div>
   </footer>
+  {%- if lightbox %}
+  <script src="/js/glightbox.min.js" defer></script>
+  <script src="/js/lightbox-init.js" defer></script>
+  {%- endif %}
   {%- block scripts %}{% endblock scripts %}
 </body>
 </html>

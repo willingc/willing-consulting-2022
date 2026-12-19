@@ -246,10 +246,27 @@ PySplashLive, TIL, and `SECURITY.html`, which Quarto publishes by accident).
   (`_quarto-compat.scss`), underlined `h2`s, and `smart_punctuation`
   (curly quotes, dashes from `--`/`---`).
 
+**Polish**
+
+- Heading anchors: `templates/anchor-link.html`, a `#` shown on hover or
+  focus (replaces Zola's 🔗 emoji).
+- Icons: Bootstrap Icons as on the Quarto site, subset to the 7 glyphs
+  used (`static/fonts/bootstrap-icons-subset.woff2`, 1.3 KB instead of
+  180 KB). Footer social links are icon-only with visually hidden labels.
+- Syntax highlighting: `[markdown.highlighting] theme = "github-light"`
+  (inline color styles; the CSP already allows them). Code blocks keep
+  Quarto's gray background.
+- Lightbox: GLightbox (as Quarto), loaded only on pages with images; every
+  content image opens full size, like Quarto's `lightbox: true`.
+- Search: Pagefind 1.6.0. Navbar search box submits to `/search/`. The
+  preview build runs Pagefind and adds `'wasm-unsafe-eval'` to the CSP.
+  The index works (checked from Node), but headless Chrome couldn't run
+  Pagefind's web worker, so the search page needs a check in a real
+  browser. Pagefind now recommends its newer Component UI (better
+  accessibility); worth switching to.
+
 **Not done yet**
 
-Footer icons (inline SVG), syntax highlighting
-(Zola 0.22+ `[markdown.highlighting]`), search (Pagefind), lightbox,
-replacing the 🔗 anchor icon, CI workflows
-(links.yml), and the production switch-over (`netlify.toml`, moving
-`_zola/` to the root, cleanup).
+Check search in a real browser (and consider Pagefind's Component UI),
+links.yml workflow, and the production switch-over (`netlify.toml`,
+`'wasm-unsafe-eval'` in `_headers`, moving `_zola/` to the root, cleanup).

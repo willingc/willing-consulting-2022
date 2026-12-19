@@ -104,7 +104,17 @@ main {
   ul { padding-left: 1rem; }
 }
 .content img { max-width: 100%; height: auto; }
-.zola-anchor { margin-left: .3em; opacity: .4; text-decoration: none; }
+// Heading anchors (templates/anchor-link.html): shown on hover or focus,
+// like Quarto's AnchorJS links.
+.anchor-link {
+  margin-left: .3em;
+  font-weight: 400;
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity .15s;
+}
+:is(h1, h2, h3, h4, h5, h6):hover .anchor-link, .anchor-link:focus { opacity: .6; }
+@media (hover: none) { .anchor-link { opacity: .4; } }
 
 .page-navigation {
   display: flex;
@@ -247,13 +257,15 @@ main {
 .mermaid-figure pre.mermaid { background: none; text-align: center; }
 kbd { background: $gray-800; }
 
-// ---- Code blocks (matching Quarto's div.sourceCode look)
-pre {
+// ---- Code blocks (matching Quarto's div.sourceCode look). The highlighter's
+// inline white background is overridden to keep Quarto's gray.
+pre, pre.giallo {
   padding: .4em .6em;
   background-color: rgba(221, 221, 221, .65);
   border: 1px solid rgba(221, 221, 221, .65);
   border-radius: $border-radius;
 }
+pre.giallo { background-color: rgba(221, 221, 221, .65) !important; }
 
 // ---- Quarto's h2 underline (not on card titles, TOC, category list, About)
 h2 {
@@ -268,3 +280,41 @@ h2 {
 // Homepage post cards: three wide columns
 .listing-grid-3 { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
 .listing-reading-time { font-size: .9rem; color: $gray-600; margin: .2rem 0 0; }
+
+// ---- Icons: Bootstrap Icons, subset to the glyphs used
+// (static/fonts/bootstrap-icons-subset.woff2; add code points there and here).
+@font-face {
+  font-family: "bootstrap-icons";
+  src: url("/fonts/bootstrap-icons-subset.woff2") format("woff2");
+  font-display: block;
+}
+.bi::before {
+  display: inline-block;
+  font-family: "bootstrap-icons" !important;
+  font-style: normal;
+  font-weight: normal !important;
+  line-height: 1;
+  vertical-align: -.125em;
+  -webkit-font-smoothing: antialiased;
+}
+$bi-glyphs: (
+  "github": "\f3ed",
+  "linkedin": "\f472",
+  "mastodon": "\f647",
+  "bluesky": "\f7f9",
+  "rss": "\f522",
+  "house-door-fill": "\f422",
+  "search": "\f52a",
+);
+@each $name, $glyph in $bi-glyphs {
+  .bi-#{$name}::before { content: $glyph; }
+}
+
+// ---- Navbar search box (submits to /search/)
+.navbar-search {
+  position: relative;
+  margin: .5rem 1rem .5rem 0;
+  .bi-search { position: absolute; left: .6rem; top: 50%; transform: translateY(-50%); color: $gray-600; }
+  input { padding-left: 2rem; min-width: 12rem; }
+}
+.site-search { max-width: 800px; margin: 0 auto; }
