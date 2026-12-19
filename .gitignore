@@ -1,12 +1,9 @@
 # macOS
 .DS_Store
 
-# Quarto build output and caches
-/.quarto/
-/_site/
-**/*.quarto_ipynb
-# Debug file Quarto writes after a SCSS compile error
-_quarto_internal_scss_error.scss
+# Zola build output and image cache
+/public/
+/static/processed_images/
 
 # Editor/tooling
 /.luarc.json

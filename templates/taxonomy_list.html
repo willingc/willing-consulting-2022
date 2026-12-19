@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="title-block"><div class="title-block-inner"><h1 class="title">{{ taxonomy.name | capitalize }}</h1></div></header>
+<ul class="term-list">
+  {%- for term in terms | sort(attribute="name") %}
+  <li><a href="{{ term.permalink | safe }}">{{ term.name }}</a> <span class="count">({{ term.pages | length }})</span></li>
+  {%- endfor %}
+</ul>
+{% endblock content %}

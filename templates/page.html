@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+{#- Blog and TIL posts get the header image and previous/next links. #}
+{%- set is_blog_post = page.path is starting_with(pat="/blog/posts/") %}
+{%- set is_post = is_blog_post or page.path is starting_with(pat="/til/") %}
+<article class="post">
+  <header class="title-block{% if is_blog_post %} banner{% endif %}">
+    <div class="title-block-inner">
+      {%- if page.extra.image is defined and is_blog_post %}
+      <div class="title-thumbnail">{{ <header_image url={page.extra.image} alt={page.extra.image_alt or ""} /> }}</div>
+      {%- endif %}
+      <h1 class="title">{{ page.title }}</h1>
+      {%- if page.extra.subtitle is defined %}<p class="subtitle lead">{{ page.extra.subtitle }}</p>{% endif %}
+      {%- if page.description and not page.extra.hide_description is defined %}<p class="description">{{ page.description }}</p>{% endif %}
+      {%- if page.taxonomies.categories is defined %}
+      <ul class="title-categories list-unstyled" aria-label="Categories">
+        {%- for c in page.taxonomies.categories %}
+        <li><a href="{{ get_taxonomy_url(kind='categories', term=c) | safe }}">{{ c }}</a></li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+      <dl class="title-meta">
+        {%- if page.authors %}<div><dt>Author</dt><dd>{{ page.authors | join(sep=", ") }}</dd></div>{% endif %}
+        {%- if page.date %}<div><dt>Published</dt><dd><time datetime="{{ page.date }}">{{ page.date | date(format="%B %-d, %Y") }}</time></dd></div>{% endif %}
+      </dl>
+    </div>
+  </header>
+
+  {#- The two-column layout (TOC beside the text) applies only with a TOC. #}
+  {%- set has_toc = not (page.extra.toc is defined and page.extra.toc == false) and page.toc | length > 0 %}
+  <div class="post-body{% if has_toc %} has-toc{% if not is_blog_post %} toc-right{% endif %}{% endif %}">
+    {%- if has_toc %}
+    <nav class="toc" aria-labelledby="toc-title">
+      <h2 id="toc-title">On this page</h2>
+      <ul>
+      {%- for h in page.toc %}
+        <li><a href="{{ h.permalink | safe }}">{{ h.title }}</a>
+        {%- if h.children %}
+          <ul>{% for c in h.children %}<li><a href="{{ c.permalink | safe }}">{{ c.title }}</a></li>{% endfor %}</ul>
+        {%- endif %}
+        </li>
+      {%- endfor %}
+      </ul>
+    </nav>
+    {%- endif %}
+
+    <div class="content" data-pagefind-body>
+      {{ page.content | safe }}
+    </div>
+  </div>
+
+  {%- if is_post and (page.lower or page.higher) %}
+  <nav class="page-navigation" aria-label="More posts">
+    {%- if page.higher %}<a class="nav-newer" href="{{ page.higher.permalink | safe }}"><span>Newer</span> {{ page.higher.title }}</a>{% endif %}
+    {%- if page.lower %}<a class="nav-older" href="{{ page.lower.permalink | safe }}"><span>Older</span> {{ page.lower.title }}</a>{% endif %}
+  </nav>
+  {%- endif %}
+</article>
+{% endblock content %}
+
+{% block scripts %}
+{%- if page.extra.mermaid is defined %}
+<script src="/js/mermaid.min.js" defer></script>
+<script src="/js/mermaid-init.js" defer></script>
+{%- endif %}
+{% endblock scripts %}

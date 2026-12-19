@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<header class="title-block">
+  <div class="title-block-inner"><h1 class="title">{{ section.title }}</h1></div>
+</header>
+<table class="table til-table">
+  <caption class="visually-hidden">Today I Learned notes, newest first</caption>
+  <thead><tr><th scope="col">Date</th><th scope="col">Title</th></tr></thead>
+  <tbody>
+  {%- for p in section.pages %}
+    <tr>
+      <td>{% if p.date %}<time datetime="{{ p.date }}">{{ p.date | date(format="%Y-%m-%d") }}</time>{% endif %}</td>
+      <td><a href="{{ p.permalink | safe }}">{{ p.title }}</a></td>
+    </tr>
+  {%- endfor %}
+  </tbody>
+</table>
+<p><a href="/til/rss.xml">TIL feed</a></p>
+{% endblock content %}

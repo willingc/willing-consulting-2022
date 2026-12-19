@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{#- Homepage. The content (hero, about, features, recent posts) is Markdown
+    in content/_index.md, converted from index.qmd; it spans the full width
+    so its colored bands reach the window edges.
+
+    Content can't list other pages while it's being rendered, so it holds a
+    <!-- latest-posts --> marker that this template replaces with cards. -#}
+{% block main_class %}home{% endblock main_class %}
+
+{% block content %}
+{%- set posts = get_section(path="blog/posts/_index.md") %}
+{%- set cards %}<div class="listing-grid listing-grid-3">{% for p in posts.pages[:3] %}{{ <post_card p={p} home={true} /> }}{% endfor %}</div>{% endset %}
+{{ section.content | safe | replace(from="<!-- latest-posts -->", to=cards) | safe }}
+{% endblock content %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+{%- set posts = get_section(path="blog/posts/_index.md") %}
+<header class="title-block">
+  <div class="title-block-inner">
+    <h1 class="title">{{ section.title }}</h1>
+    {%- if section.extra.subtitle is defined %}<p class="subtitle lead">{{ section.extra.subtitle }}</p>{% endif %}
+  </div>
+</header>
+
+<div class="listing-layout">
+  <div class="listing-grid">
+    {%- for p in posts.pages %}{{ <post_card p={p} /> }}{% endfor %}
+  </div>
+
+  {%- set categories = get_taxonomy(kind="categories") %}
+  <aside class="category-cloud" aria-labelledby="categories-title">
+    <h2 id="categories-title">Categories</h2>
+    <ul class="list-unstyled">
+      {%- for term in categories.items | sort(attribute="name") %}
+      <li><a href="{{ term.permalink | safe }}">{{ term.name }}</a> <span class="count">({{ term.pages | length }})</span></li>
+      {%- endfor %}
+    </ul>
+  </aside>
+</div>
+{% endblock content %}

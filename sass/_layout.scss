@@ -1,0 +1,348 @@
+// Page layout for the Zola templates. Replaces what Quarto's own CSS did,
+// plus the rules from styles.css (ported here).
+
+// ---- Skip link
+.skip-link {
+  position: absolute;
+  top: .5rem;
+  left: .5rem;
+  z-index: 1000;
+  padding: .5rem 1rem;
+  background: $white;
+}
+
+// ---- Navbar
+.site-navbar {
+  background: $navbar-bg;
+  border-width: 0 0 1px;
+  .navbar-brand > img {
+    max-height: 36px;
+    width: auto;
+  }
+  .nav-link {
+    color: $navbar-fg;
+    &:hover, &:focus, &.active { color: $navbar-hl; }
+  }
+}
+@media (min-width: 1020px) {
+  .site-navbar .navbar-brand { margin-right: 1em; }
+}
+
+// ---- Main column
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5em 3rem;
+}
+
+// ---- Title block. Plain by default; blog posts add .banner
+// (Quarto: title-block-banner "#EDF3F9" in blog/posts/_metadata.yml).
+.title-block {
+  margin: 0 0 1.5rem;
+  padding: 1.5rem 0 0;
+}
+.title-block.banner {
+  margin: 0 -1.5em 2rem;
+  padding: 2rem 1.5em 1.5rem;
+  background: #EDF3F9;
+}
+.title-block-inner {
+  max-width: 800px;
+  margin: 0 auto;
+}
+.title-block .title { margin-bottom: .5rem; }
+.title-thumbnail {
+  margin-bottom: 1.25rem;
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 280px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 8px;
+  }
+}
+@media (max-width: 576px) {
+  .title-thumbnail img { max-height: 200px; }
+}
+.title-categories, .listing-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin: .75rem 0 0;
+  a {
+    display: inline-block;
+    padding: .1rem .5rem;
+    font-size: .8rem;
+    border: 1px solid $wc-calypso;
+    border-radius: 4px;
+    text-decoration: none;
+  }
+}
+.title-meta {
+  display: flex;
+  gap: 2rem;
+  margin: 1rem 0 0;
+  font-size: .9rem;
+  dt { font-weight: 400; text-transform: uppercase; font-size: .75rem; color: $gray-600; }
+  dd { margin: 0; }
+}
+
+// ---- Post body: text column plus a table of contents on wide screens
+.post-body {
+  max-width: 800px;
+  margin: 0 auto;
+}
+@media (min-width: 1200px) {
+  .post-body.has-toc {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 800px);
+    gap: 2.5rem;
+    max-width: calc(220px + 2.5rem + 800px);
+  }
+  // A plain title starts where the text column starts.
+  .post:has(> .post-body.toc-right) > .title-block:not(.banner) .title-block-inner {
+    max-width: calc(220px + 2.5rem + 800px);
+  }
+  // Quarto puts the TOC on the left only for blog posts (toc-location: left).
+  .post-body.has-toc.toc-right {
+    grid-template-columns: minmax(0, 800px) 220px;
+    .toc { order: 2; }
+  }
+  .toc { position: sticky; top: 1rem; align-self: start; }
+}
+.toc {
+  font-size: .9rem;
+  h2 { font-size: 1rem; }
+  ul { padding-left: 1rem; }
+}
+.content img { max-width: 100%; height: auto; }
+// Heading anchors (templates/anchor-link.html): shown on hover or focus,
+// like Quarto's AnchorJS links.
+.anchor-link {
+  margin-left: .3em;
+  font-weight: 400;
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity .15s;
+}
+:is(h1, h2, h3, h4, h5, h6):hover .anchor-link, .anchor-link:focus { opacity: .6; }
+@media (hover: none) { .anchor-link { opacity: .4; } }
+
+.page-navigation {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 800px;
+  margin: 3rem auto 0;
+  padding-top: 1rem;
+  border-top: 1px solid $gray-300;
+  a span { display: block; font-size: .8rem; color: $gray-600; }
+  .nav-older { margin-left: auto; text-align: right; }
+}
+
+// ---- Figures, embeds, callouts
+.figure { margin: 1.5rem 0; }
+.figure img { max-width: 100%; height: auto; }
+.figure figcaption { font-size: .9rem; color: $gray-600; }
+.figure-align-left { float: left; margin-right: 1.5rem; max-width: 50%; }
+
+.video-embed {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  margin: 1.5rem 0;
+  iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+}
+
+.callout {
+  margin: 1.25rem 0;
+  padding: .75rem 1rem;
+  border-left: 4px solid $info;
+  background: tint-color($info, 92%);
+  &.callout-tip { border-color: $success; background: tint-color($success, 92%); }
+  &.callout-warning, &.callout-caution { border-color: $warning; background: tint-color($warning, 90%); }
+  &.callout-important { border-color: $danger; background: tint-color($danger, 92%); }
+  .callout-title { font-weight: 700; margin-bottom: .25rem; }
+  .callout-body-container > :last-child { margin-bottom: 0; }
+}
+
+// ---- Listings
+.listing-layout {
+  display: grid;
+  gap: 2rem;
+}
+@media (min-width: 992px) {
+  .listing-layout { grid-template-columns: minmax(0, 1fr) 200px; }
+}
+.listing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+.post-card {
+  overflow: hidden;
+  .post-card-link { color: inherit; text-decoration: none; }
+  .card-img-top {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+  }
+  .card-footer {
+    background: none;
+    font-size: .8rem;
+  }
+}
+// Card titles are <h2> for heading order but sized like Quarto's <h5>
+// (from styles.css).
+.post-card h2.listing-title {
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin: 0 0 .1em;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+.listing-subtitle, .listing-description { font-size: .9rem; margin: .4rem 0 0; }
+.listing-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: .5rem;
+  color: $gray-600;
+}
+.category-cloud {
+  font-size: .9rem;
+  h2 { font-size: 1rem; }
+  li { margin-bottom: .2rem; }
+  .count { color: $gray-600; }
+}
+.term-list .count { color: $gray-600; }
+
+// ---- Footer (touch targets from styles.css: WCAG 44x44 px minimum)
+.nav-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.5em;
+  background: $footer-bg;
+  color: $footer-fg;
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 8px;
+    color: $footer-fg;
+  }
+}
+.nav-footer-center {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  a { margin: 0 4px; }
+}
+
+// ---- About page (like Quarto's "solana" template)
+.about-entity {
+  display: grid;
+  gap: 2rem;
+  margin: 2rem 0;
+}
+@media (min-width: 768px) {
+  .about-entity { grid-template-columns: 250px minmax(0, 1fr); }
+}
+.about-image {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+.about-links {
+  display: flex;
+  gap: .5rem;
+  margin: 1rem 0;
+}
+.about-listing { margin-top: 2rem; }
+
+// ---- TIL table and mermaid diagrams
+.til-table { max-width: 800px; }
+.til-table td:first-child { white-space: nowrap; width: 8rem; }
+.mermaid-figure pre.mermaid { background: none; text-align: center; }
+kbd { background: $gray-800; }
+
+// ---- Code blocks (matching Quarto's div.sourceCode look). The highlighter's
+// inline white background is overridden to keep Quarto's gray.
+pre, pre.giallo {
+  padding: .4em .6em;
+  background-color: rgba(221, 221, 221, .65);
+  border: 1px solid rgba(221, 221, 221, .65);
+  border-radius: $border-radius;
+}
+pre.giallo { background-color: rgba(221, 221, 221, .65) !important; }
+
+// ---- Quarto's h2 underline (not on card titles, TOC, category list, About)
+h2 {
+  border-bottom: 1px solid #dee2e6;
+  padding-bottom: .5rem;
+}
+.toc h2, .category-cloud h2, .about-contents h2, .post-card h2.listing-title {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+// Homepage post cards: three wide columns
+.listing-grid-3 { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.listing-reading-time { font-size: .9rem; color: $gray-600; margin: .2rem 0 0; }
+
+// ---- Icons: Bootstrap Icons, subset to the glyphs used
+// (static/fonts/bootstrap-icons-subset.woff2; add code points there and here).
+@font-face {
+  font-family: "bootstrap-icons";
+  src: url("/fonts/bootstrap-icons-subset.woff2") format("woff2");
+  font-display: block;
+}
+.bi::before {
+  display: inline-block;
+  font-family: "bootstrap-icons" !important;
+  font-style: normal;
+  font-weight: normal !important;
+  line-height: 1;
+  vertical-align: -.125em;
+  -webkit-font-smoothing: antialiased;
+}
+$bi-glyphs: (
+  "github": "\f3ed",
+  "linkedin": "\f472",
+  "mastodon": "\f647",
+  "bluesky": "\f7f9",
+  "rss": "\f522",
+  "house-door-fill": "\f422",
+  "search": "\f52a",
+);
+@each $name, $glyph in $bi-glyphs {
+  .bi-#{$name}::before { content: $glyph; }
+}
+
+// ---- Navbar search box (submits to /search/)
+.navbar-search {
+  position: relative;
+  margin: .5rem 1rem .5rem 0;
+  .bi-search { position: absolute; left: .6rem; top: 50%; transform: translateY(-50%); color: $gray-600; }
+  input { padding-left: 2rem; min-width: 12rem; }
+}
+.site-search {
+  max-width: 800px;
+  margin: 0 auto;
+  // Pagefind's components reset inherited styles; pass the site's in.
+  --pf-font: var(--bs-body-font-family);
+  --pf-text: var(--bs-body-color);
+  --pf-border-focus: #326494;
+  --pf-outline-focus: #326494;
+  --pf-input-height: 44px;
+  --pf-input-font-size: 17px;
+  --pf-result-title-font-size: 1.1rem;
+  --pf-result-excerpt-font-size: .95rem;
+  --pf-results-gap: 1rem;
+  pagefind-summary { display: block; margin: 1rem 0 .5rem; }
+}

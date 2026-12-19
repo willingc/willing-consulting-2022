@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="title-block">
+  <div class="title-block-inner">
+    <h1 class="title">{{ "Category" if taxonomy.name == "categories" else "Tag" }}: {{ term.name }}</h1>
+    <p class="subtitle lead"><a href="/blog/">All posts</a></p>
+  </div>
+</header>
+<div class="listing-grid">
+  {%- for p in term.pages %}{{ <post_card p={p} /> }}{% endfor %}
+</div>
+{% endblock content %}
