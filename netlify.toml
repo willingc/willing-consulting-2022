@@ -3,6 +3,19 @@
 [build]
 publish = "_site"
 
+## Zola migration proof of concept (zola-migration branch): Deploy Previews
+## build the Zola site in _zola/ instead. Production is unchanged.
+## The Quarto plugin below still runs in previews (plugins apply to every
+## context), rendering _site/ unused alongside. Lighthouse audits of pages
+## that don't exist in the Zola build (old .html URLs) log an error but
+## don't fail the build, since no score thresholds are set.
+[context.deploy-preview]
+command = "sh _zola/scripts/netlify_build.sh"
+publish = "_zola/public"
+
+  [context.deploy-preview.environment]
+  ZOLA_VERSION = "0.23.6"
+
 ## Quarto plugin: installs Quarto and runs `quarto render` on every Netlify
 ## build (production on push to main, and Deploy Previews on pull requests).
 ## `version` is a quarto-cli GitHub release tag, so keep the leading "v".

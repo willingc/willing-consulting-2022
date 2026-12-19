@@ -3,7 +3,9 @@
 # Zola refuses to process images outside its project directory (so symlinks
 # don't work). The copies are git-ignored. At switch-over these folders move
 # for real (git mv static static/static, git mv images static/images).
-set -e
+# Plain cp (not rsync) so it also runs in Netlify's build image.
+set -eu
 cd "$(dirname "$0")/../.."
-rsync -a --delete static/ _zola/static/static/
-rsync -a --delete images/ _zola/static/images/
+rm -rf _zola/static/static _zola/static/images
+cp -R static _zola/static/static
+cp -R images _zola/static/images
