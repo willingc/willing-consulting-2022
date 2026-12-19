@@ -22,6 +22,11 @@ NEW = ROOT / "_zola" / "public"
 # Not pages: Quarto's own assets, Lighthouse reports made during Netlify builds.
 SKIP_PREFIXES = ("site_libs/", "reports/")
 
+# Old URLs deliberately not carried over to the Zola site.
+DROPPED = {
+    "/SECURITY.html",  # SECURITY.md rendered by Quarto by accident; not a site page
+}
+
 
 def served(path: str) -> bool:
     """Would Netlify serve something at this URL path from public/?"""
@@ -44,14 +49,16 @@ def main() -> int:
     if not OLD.is_dir() or not NEW.is_dir():
         sys.exit("Build both sites first: `quarto render` and `zola build` in _zola/.")
     redirects = load_redirects()
-    direct, redirected, broken, missing = [], [], [], defaultdict(list)
+    direct, redirected, broken, dropped, missing = [], [], [], [], defaultdict(list)
 
     for f in sorted(OLD.rglob("*")):
         rel = f.relative_to(OLD).as_posix()
         if f.suffix not in (".html", ".xml") or rel.startswith(SKIP_PREFIXES):
             continue
         url = "/" + rel
-        if served(url):
+        if url in DROPPED:
+            dropped.append(url)
+        elif served(url):
             direct.append(url)
         elif url in redirects:
             target, status = redirects[url]
@@ -59,11 +66,12 @@ def main() -> int:
         else:
             missing[rel.split("/")[0] if "/" in rel else "(root)"].append(url)
 
-    total = len(direct) + len(redirected) + len(broken) + sum(map(len, missing.values()))
+    total = len(direct) + len(redirected) + len(broken) + len(dropped) + sum(map(len, missing.values()))
     print(f"Old site URLs checked: {total}")
     print(f"  served directly:     {len(direct)}")
     print(f"  via redirect:        {len(redirected)}")
     print(f"  BROKEN redirect:     {len(broken)}")
+    print(f"  dropped on purpose:  {len(dropped)}")
     print(f"  not covered:         {sum(map(len, missing.values()))}")
     for line in broken:
         print("    broken:", line)

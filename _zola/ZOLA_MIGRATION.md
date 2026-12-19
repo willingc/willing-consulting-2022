@@ -218,7 +218,7 @@ PySplashLive, TIL, and `SECURITY.html`, which Quarto publishes by accident).
 - All 68 pages convert (blog, About and its 4 pages, Speaking, Contact,
   PySplashLive, TIL). URL check: 77 of 78 old URLs work (5 direct, 72 via
   redirect, 0 broken). The only one left is `/SECURITY.html`, which Quarto
-  publishes by accident.
+  publishes by accident; decided to drop it (listed in `check_urls.py`).
 - Julia TIL page: code cells become plain code blocks plus the frozen SVG
   plots from `_freeze/` (copied to `static/figures/`), with numbered
   `@fig-` links. No Julia needed to build.
@@ -238,6 +238,6 @@ PySplashLive, TIL, and `SECURITY.html`, which Quarto publishes by accident).
 
 Homepage hero and features, footer icons (inline SVG), syntax highlighting
 (Zola 0.22+ `[markdown.highlighting]`), search (Pagefind), lightbox,
-replacing the 🔗 anchor icon, `/SECURITY.html` decision, CI workflows
+replacing the 🔗 anchor icon, CI workflows
 (links.yml), and the production switch-over (`netlify.toml`, moving
 `_zola/` to the root, cleanup).
