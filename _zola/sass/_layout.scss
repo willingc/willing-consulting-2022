@@ -35,8 +35,13 @@ main {
   padding: 0 1.5em 3rem;
 }
 
-// ---- Title banner (Quarto: title-block-banner "#EDF3F9")
+// ---- Title block. Plain by default; blog posts add .banner
+// (Quarto: title-block-banner "#EDF3F9" in blog/posts/_metadata.yml).
 .title-block {
+  margin: 0 0 1.5rem;
+  padding: 1.5rem 0 0;
+}
+.title-block.banner {
   margin: 0 -1.5em 2rem;
   padding: 2rem 1.5em 1.5rem;
   background: #EDF3F9;
@@ -94,7 +99,16 @@ main {
     display: grid;
     grid-template-columns: 220px minmax(0, 800px);
     gap: 2.5rem;
-    max-width: none;
+    max-width: calc(220px + 2.5rem + 800px);
+  }
+  // A plain title starts where the text column starts.
+  .post:has(> .post-body.toc-right) > .title-block:not(.banner) .title-block-inner {
+    max-width: calc(220px + 2.5rem + 800px);
+  }
+  // Quarto puts the TOC on the left only for blog posts (toc-location: left).
+  .post-body.has-toc.toc-right {
+    grid-template-columns: minmax(0, 800px) 220px;
+    .toc { order: 2; }
   }
   .toc { position: sticky; top: 1rem; align-self: start; }
 }

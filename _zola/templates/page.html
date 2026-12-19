@@ -2,11 +2,12 @@
 
 {% block content %}
 {#- Blog and TIL posts get the header image and previous/next links. #}
-{%- set is_post = page.path is starting_with(pat="/blog/posts/") or page.path is starting_with(pat="/til/") %}
+{%- set is_blog_post = page.path is starting_with(pat="/blog/posts/") %}
+{%- set is_post = is_blog_post or page.path is starting_with(pat="/til/") %}
 <article class="post">
-  <header class="title-block">
+  <header class="title-block{% if is_blog_post %} banner{% endif %}">
     <div class="title-block-inner">
-      {%- if page.extra.image is defined and page.path is starting_with(pat="/blog/posts/") %}
+      {%- if page.extra.image is defined and is_blog_post %}
       <div class="title-thumbnail">{{ <header_image url={page.extra.image} alt={page.extra.image_alt or ""} /> }}</div>
       {%- endif %}
       <h1 class="title">{{ page.title }}</h1>
@@ -27,8 +28,8 @@
   </header>
 
   {#- The two-column layout (TOC beside the text) applies only with a TOC. #}
-  {%- set has_toc = not (page.extra.toc is defined and page.extra.toc == false) and (page.toc | length > 1 or (page.toc | length == 1 and page.toc[0].children | length > 0)) %}
-  <div class="post-body{% if has_toc %} has-toc{% endif %}">
+  {%- set has_toc = not (page.extra.toc is defined and page.extra.toc == false) and page.toc | length > 0 %}
+  <div class="post-body{% if has_toc %} has-toc{% if not is_blog_post %} toc-right{% endif %}{% endif %}">
     {%- if has_toc %}
     <nav class="toc" aria-labelledby="toc-title">
       <h2 id="toc-title">On this page</h2>
