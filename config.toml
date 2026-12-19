@@ -23,7 +23,7 @@ smart_punctuation = true
 [extra]
 logo = "/images/willing-horizontal-320-77.png"
 logo_alt = "Willing Consulting"
-favicon = "/static/images/images/favicon_symbol.png"
+favicon = "/static/images/placeholder.png"
 twitter_creator = "@WillingCarol"
 copyright = "2013-2026, Carol Willing."
 
