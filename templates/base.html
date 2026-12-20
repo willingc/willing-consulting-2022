@@ -36,7 +36,7 @@
   {%- endblock meta %}
   <link rel="icon" href="{{ config.extra.favicon }}">
   <link rel="alternate" type="application/rss+xml" title="{{ config.title }} blog" href="/blog/posts/rss.xml">
-  <link rel="stylesheet" href="{{ get_url(path='site.css', cachebust=true) | safe }}">
+  <link rel="stylesheet" href="{{ get_url(path='site.css', cachebust=true) | replace(from=config.base_url, to='') | safe }}">
   <script src="/js/bootstrap.min.js" defer></script>
   {% include "partials/plausible.html" %}
   {#- Lightbox only on pages whose content has images. #}
