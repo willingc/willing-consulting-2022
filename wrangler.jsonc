@@ -2,8 +2,8 @@
   "name": "willing-consulting-2022",
   "compatibility_date": "2026-12-20",
   "assets": {
-    "directory": "./public",
-    "not_found_handling": "404-page"
-  }
+    "directory": "./public"
+  },
+  "previews": {},
+  "preview_urls": true
 }
-
