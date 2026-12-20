@@ -1,6 +1,7 @@
 # Redirects from the old Quarto site's URLs to the Zola site's.
 # Generated once at migration (see ZOLA_MIGRATION.md); edit by hand from now on.
-# Netlify splats can't match a .html suffix, so each page has its own line.
+# This was from the netlify migration.
+# splats can't match a .html suffix, so each page has its own line.
 
 # Old feed URLs (Quarto) -> Zola feeds. Status 200 keeps the URL unchanged.
 /index.xml  /blog/posts/rss.xml  200

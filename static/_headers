@@ -1,8 +1,7 @@
-# Netlify response headers.
+# Response headers.
 #
-# Zola copies everything in static/ into public/, and Netlify applies this
-# file to the published site. Keep all header rules here rather than in
-# netlify.toml.
+# Zola copies everything in static/ into public/, and applies this
+# file to the published site. Keep all header rules.
 #
 # CSP sources, by what needs them:
 #   'wasm-unsafe-eval'              - Pagefind search (/search/) runs as WebAssembly
@@ -21,7 +20,7 @@
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Strict-Transport-Security: max-age=31536000; includeSubDomains
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-inline' https://plausible.io https://gist.github.com https://assets.calendly.com; style-src 'self' 'unsafe-inline' https://github.githubassets.com; img-src 'self' https: data:; font-src 'self' data:; frame-src 'self' https://www.youtube.com https://willingc.github.io https://calendly.com https://app.netlify.com; connect-src 'self' https://plausible.io; form-action 'self' https://formspree.io
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-inline' https://plausible.io https://gist.github.com https://assets.calendly.com; style-src 'self' 'unsafe-inline' https://github.githubassets.com; img-src 'self' https: data:; font-src 'self' data:; frame-src 'self' https://www.youtube.com https://willingc.github.io https://calendly.com; connect-src 'self' https://plausible.io; form-action 'self' https://formspree.io
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 
 # Cache headers for static assets
