@@ -6,8 +6,8 @@ this repository.
 ## Project Overview
 
 Personal/consulting website for Carol Willing (willingconsulting.com), built with
-[Zola](https://www.getzola.org/) 0.23 and deployed to Netlify. It was migrated from
-Quarto in December 2026; `ZOLA_MIGRATION.md` records how and why.
+[Zola](https://www.getzola.org/) 0.23 and deployed to Cloudflare. It was migrated from
+Quarto and netlify in December 2026; `ZOLA_MIGRATION.md` records how and why.
 
 ## Commands
 
@@ -39,26 +39,7 @@ Zola 0.23 uses Tera v2, which differs from most Zola docs and themes online:
 
 ## Deployment
 
-- Deployed by **Netlify's Git integration**: pushes to `main` build production; pull
-  requests get Deploy Previews. There is no GitHub Actions deploy workflow.
-- `netlify.toml` runs `scripts/netlify_build.sh` (`zola build` with the deploy's base
-  URL, then Pagefind) and publishes `public/`. Netlify installs Zola from `ZOLA_VERSION`
-  in `netlify.toml`.
-- Response headers (CSP, security, caching) live in `static/_headers`, which Zola copies
-  into `public/`. Do not put headers in `netlify.toml`.
-- When adding a new third-party embed, script, font, or API, update the
-  Content-Security-Policy in `static/_headers` or it will be blocked.
-  `'wasm-unsafe-eval'` is there for Pagefind search.
-- `static/_redirects` maps every old Quarto URL (`/about.html`, `/blog/posts/x.html`,
-  old feed URLs) to the new one. Keep it when renaming pages.
-- Lighthouse plugin runs during the build (`onPostBuild`, via
-  `fail_deploy_on_score_thresholds = "true"` with no thresholds, so it never fails the
-  build) and publishes HTML reports: `/reports/lighthouse.html` (home),
-  `/reports/blog.html`, `/reports/blog-post.html`, `/reports/contact.html`. Audits run
-  against `public/` served locally, so `_headers` and CDN caching are not reflected in
-  the scores.
-- `.github/workflows/links.yml` (weekly) builds the site and checks links with lychee
-  (`lychee.toml`), reporting to a "Link Checker Report" issue.
+- Use `zola build && npx wrangler deploy`
 
 ## Architecture
 
@@ -108,4 +89,4 @@ and `static/images/…` at `/images/…` (URLs kept from the Quarto site). Front
 ### Self-hosted JavaScript (`static/js/`)
 
 Bootstrap (navbar dropdowns), GLightbox, Mermaid (only on pages with `extra.mermaid`).
-Nothing loads from a CDN.
+Nothing loads from a CDN. (Note: that may no longer be true when using Cloudflare.)
