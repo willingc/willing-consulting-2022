@@ -16,7 +16,7 @@ image_alt = "container registry with napari image"
 ## Getting container images
 
 The napari container images are available from the
-[GitHub Container Registry](https://github.com/napari/napari/pkgs/container/napari). 
+[GitHub Container Registry](https://github.com/napari/napari/pkgs/container/napari).
 
 ![napari container images](/static/images/2024/2024-napari-container.webp)
 
@@ -33,9 +33,11 @@ I'm going to use the [napari documentation instructions](https://napari.org/dev/
 as a guide and I ran these specific steps:
 
 1. Make sure docker is installed and running on your system.
+
    ```shell
    docker --version
    ```
+
 2. From the root of your napari repo clone or fork, run (note: this could take
    a while even 5 minutes):
 

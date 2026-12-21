@@ -6,6 +6,8 @@
 
   // Disable rules by ID or alias
   "MD013": false, // line length
+  "MD025": false, // multiple top level
+  "MD028": false, //no-blanks-blockquote
   "MD033": false, // Inline HTML
   "MD060": false, // Table pipe does not align with header for style "aligned"
   "no-trailing-punctuation": false

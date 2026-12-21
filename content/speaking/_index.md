@@ -14,7 +14,6 @@ Visit my [talk playlist](https://www.youtube.com/playlist?list=PLbmHuawY0ITI8crh
 
 ## Upcoming events
 
-
 ## 2026
 
 - PyCon Japan 2026, Hiroshima, Japan

@@ -8,17 +8,13 @@ toc = false
 hide_description = true
 +++
 
-
 <div class="hero-banner">
-
-
 
 <div class="content-block">
 
-
 <div class="hero-text">
 
-# Deep Tech for the Real World 
+# Deep Tech for the Real World
 
 ## Simplifying open source for forward-thinking businesses
 
@@ -28,9 +24,7 @@ I advise early-stage companies on how to use open source effectively. I speak fr
 open source governance, and inclusive leadership. Whether a business or an audience, I tailor my
 work to your needs.
 
-
 ## Connect Users. Solve Problems. Scale Your Impact.
-
 
 <div class="hero-buttons">
 
@@ -38,30 +32,21 @@ work to your needs.
 <a href="/speaking/" id="btn-guide" class="btn-action btn btn-info btn-lg" role="button">Speaking</a>
 
 </div>
-
 </div>
 
 <div class="hero-animation">
 
-
 {{ <figure src="/images/logo-vertical.png" alt="Willing Consulting Logo" /> }}
 
-
 </div>
-
-
 </div>
-
-
 </div>
 
 <div class="hello-willing">
 
 <div class="content-block">
 
-
 <div class="hello-willing-text">
-
 
 # Carol Willing
 
@@ -84,30 +69,21 @@ contributor, my dedication to the language can be felt far and wide.
 {{ <figure src="/images/pycon-title-slide.webp" alt="PyCon 2023 Keynote: Python -- The People's Programming Language" caption="*PyCon 2023 Keynote: Python -- The People's Programming Language*" /> }}
 
 </div>
-
-
 </div>
 
 *“I was interested in doing it, there was an opportunity, so I just did it.”*
 *--- Barbara Liskov, Turing Award Winner*
 
-
-
 </div>
-
 </div>
 
 <div class="content-block">
 
-
 <div class="features">
-
 
 <div class="feature">
 
 ## Python
-
-
 
 </div>
 
@@ -115,13 +91,11 @@ contributor, my dedication to the language can be felt far and wide.
 
 ## Open Source Governance
 
-
 </div>
 
 <div class="feature">
 
 ## Engineering Leadership
-
 
 </div>
 
@@ -129,13 +103,11 @@ contributor, my dedication to the language can be felt far and wide.
 
 ## Jupyter and Data Science
 
-
 </div>
 
 <div class="feature">
 
 ## Open Source Process Improvement
-
 
 </div>
 
@@ -143,30 +115,20 @@ contributor, my dedication to the language can be felt far and wide.
 
 ## Keynote Speaker
 
-
 </div>
-
-
 </div>
-
 </div>
-
-
 </div>
 
 <div class="hello-blog">
 
 <div class="content-block">
 
-
 # Recent blog posts
 
-[More...](/blog)
+[More posts](/blog)
 
 <!-- latest-posts -->
 
-
 </div>
-
 </div>
-

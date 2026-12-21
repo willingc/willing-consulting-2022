@@ -131,9 +131,9 @@ On my MacBook Air, I installed the [TigerVNC](https://tigervnc.org/) viewer to c
 
 Install the TigerVNC viewer by:
 
-- Visit https://tigervnc.org/
-- Visit https://github.com/TigerVNC/tigervnc/releases to find the binary for macOS
-- At the time of writing, visit the following SourceForge URL: https://sourceforge.net/projects/tigervnc/files/stable/1.15.0/
+- Visit <https://tigervnc.org/>
+- Visit <https://github.com/TigerVNC/tigervnc/releases> to find the binary for macOS
+- At the time of writing, visit the following SourceForge URL: <https://sourceforge.net/projects/tigervnc/files/stable/1.15.0/>
 - Download the `TigerVNC-1.15.0.dmg` file.
 - Open the downloaded file and drag the TigerVNC Viewer app to your Applications folder.
 
@@ -203,8 +203,8 @@ After finishing my session, I destroyed the droplet to avoid incurring costs whe
 
 Much of the information in this post is adapted from the following resources:
 
-- https://bobcares.com/blog/digitalocean-vnc-ubuntu/
-- https://www.digitalocean.com/community/tutorials/initial-server-setup-with-ubuntu-20-04
+- <https://bobcares.com/blog/digitalocean-vnc-ubuntu/>
+- <https://www.digitalocean.com/community/tutorials/initial-server-setup-with-ubuntu-20-04>
 
 ## Conclusions
 
@@ -213,6 +213,6 @@ Using something like Ansible, Terraform, or shell scripts would make it easier t
 
 Overall, I'm happy with the performance of napari to use the examples and begin interacting with napari for its development and testing purposes.
 
-In the future, I'm hoping to use [NVidia DGX Spark](https://www.nvidia.com/en-us/products/workstations/dgx-spark/), which was announced earlier this year, to do GPU computing without a cloud instance. Looking forward to trying it out when it becomes available. 
+In the future, I'm hoping to use [NVidia DGX Spark](https://www.nvidia.com/en-us/products/workstations/dgx-spark/), which was announced earlier this year, to do GPU computing without a cloud instance. Looking forward to trying it out when it becomes available.
 
 Until then, I've found the DigitalOcean GPU droplet to be a cost-effective option for experimenting with napari on a remote GPU vm.

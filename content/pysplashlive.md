@@ -16,7 +16,6 @@ After the PySplashLive loads, double click on the notebook icon named `meet_swir
 
 <figure id="fig-py">
 
-
 <iframe style="width: 100%; height: 80vh; min-height: 600px;" src="https://willingc.github.io/pysplashlive" title="PySplashLive Jupyter environment"></iframe>
 
 PySplashLive
