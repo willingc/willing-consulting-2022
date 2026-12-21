@@ -14,7 +14,6 @@ listing_placeholder = "/static/images/wave-connecting-250.png"
 
 <div id="carol-willing">
 
-
 I am a globally recognized expert in Python development and open source
 software. As a board advisor and consultant, I guide early-stage organizations,
 and leadership teams in the complexities of open source governance, data science, AI,
@@ -43,7 +42,6 @@ keynote on a global stage.
 When I am not coding or deep in research on data, AI, or cognitive science, you can find me in
 my Southern California garden, surrounded by succulents, restoring an old guitar, or building
 blinky wearables.
-
 
 </div>
 

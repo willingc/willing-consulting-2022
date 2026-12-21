@@ -7,13 +7,13 @@ slug = "about-bios"
 image = "/images/HS_Willing_Carol_jupcon17_NoCube.webp"
 +++
 
-### Bio (Brief)
+## Bio (Brief)
 
 **Carol Willing** is a three-time Python Steering Council member, a Python Core Developer, PSF Fellow, and a Project Jupyter core contributor. She was awarded the [Python Community Service Award](https://www.python.org/community/awards/psf-awards/#introduction) and the [Frank Willison Award](https://www.python.org/community/awards/frank-willison/#carol-willing-2019) for technical and community contributions to Python. As part of the Jupyter core team, Carol was awarded the 2017 ACM Software System Award for Project Jupyter's lasting influence. She's also a leader in open science and open-source governance serving on Quansight Labs Advisory Board and pyOpenSci Advisory Board. She's driven to make open science accessible through open tools and learning materials.
 
 {{ <figure src="/static/images/images/headshot-2019.jpg" alt="headshot 2019" caption="headshot 2019" /> }}
 
-### Bio (Detailed)
+## Bio (Detailed)
 
 **Carol Naslund Willing** serves on Project Jupyter’s Steering Council and works as a Core Developer on JupyterHub and mybinder.org. She serves as a co-editor of The Journal of Open Source Education (JOSE) and co-authored an open source book, Teaching and Learning with Jupyter.
 
@@ -21,7 +21,7 @@ She is a three-term member of Python’s Steering Council and a core developer o
 
 Carol has an MS in Management from MIT and a BSE in Electrical Engineering from Duke University.
 
-### Bio (Extended)
+## Bio (Extended)
 
 **Carol Naslund Willing** can frequently be heard saying “That’s so cool.
 How does it work? I would love to learn more about it.” She has enjoyed
@@ -48,14 +48,14 @@ Today, she spends much of her time learning and inspiring others to blend
 their unique interests and technology to create something new, silly,
 beautiful, or helpful.
 
-### Profiles
+## Profiles
 
 - [GitHub](https://github.com/willingc)
 - [orcid.org ID: 0000-0002-9817-8485](https://orcid.org/0000-0002-9817-8485)
 - [OSF.io](https://osf.io/g2k6w/)
 - [My OpenHub profile](https://www.openhub.net/accounts/willingc)
 
-### Headshots
+## Headshots
 
 {{ <figure src="/static/images/HS_Willing_Carol_jupcon17_NoCube.jpg" alt="headshot jupytercon 2017" caption="headshot jupytercon 2017" /> }}
 

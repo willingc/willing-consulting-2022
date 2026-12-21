@@ -1,0 +1,13 @@
+{
+  // Enable all rules by default
+  "default": true,
+
+  // Configure specific rule options
+  "MD013": { "line_length": 120 },
+
+  // Disable rules by ID or alias
+  "MD013": false, // line length
+  "MD033": false, // Inline HTML
+  "no-trailing-punctuation": false
+}
+

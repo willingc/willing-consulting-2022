@@ -8,6 +8,7 @@ image = "/static/images/images/carolopolis-avatar.jpg"
 +++
 
 ## 2023
+
 ### Python Software Foundation Community Service Award
 
 [**Python Software Foundation Community Service Award**](https://www.python.org/community/awards/psf-awards/)
@@ -17,19 +18,20 @@ The PSF Community Service Awards are a formal way for the PSF Board of Directors
 
 > The Q4 2022 Community Service Award was given to **Carol Willing** for her work as a Python Core Developer and her years of service on the Python Steering Council.
 
-*Awarded at [PyCon 2023](https://us.pycon.org/2023/).*
+    *Awarded at [PyCon 2023](https://us.pycon.org/2023/).*
 
 ## 2019
+
 ### Frank Willison Memorial Award
 
 [**Frank Willison Memorial Award**](https://www.python.org/community/awards/frank-willison/)
 by the [Python Software Foundation](https://www.python.org/psf-landing/) and [O'Reilly Media](https://www.oreilly.com/).
 
-The **Frank Willison Memorial Award** for Contributions to the Python Community is given annually to a person judged to have made an outstanding contribution to the Python community. 
+The **Frank Willison Memorial Award** for Contributions to the Python Community is given annually to a person judged to have made an outstanding contribution to the Python community.
 
 > [Carol Willing](https://www.python.org/community/awards/frank-willison/#carol-willing-2019) was honored in recognition of her technical contributions to Jupyter and as a core developer, as well as her community contributions as a member of the PSF Code of Conduct Work Group, a former board member, contributor to many PyCons, and as a member of the Python Steering Council.
 
-*Awarded at Oscon 2019 in Portland, OR*
+    *Awarded at Oscon 2019 in Portland, OR*
 
 ## 2017
 
@@ -40,8 +42,6 @@ The **Frank Willison Memorial Award** for Contributions to the Python Community 
 > For Project Jupyter, a broad collaboration that develops open-source tools for interactive computing, with a language-agnostic design. These tools, that include IPython, the Jupyter Notebook and JupyterHub, have become a de facto standard for data analysis in research, education, journalism, and industry.
 
 Awarded to an institution or individual(s) recognized for developing a software system that has had a lasting influence, reflected in contributions to concepts, in commercial acceptance, or both.
-
-
 
 ### Python Software Foundation Fellow
 
