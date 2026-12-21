@@ -42,8 +42,8 @@ Here are the high-level steps that I took to migrate my existing site to Quarto 
 
 ### Configuration
 
-3. Creating a Quarto project was the next step. I wasn't sure whether to select `website` or `blog`. I chose `website` and decided that I could add the blog manually later. I followed [Quarto's docs](https://quarto.org/docs/websites/).
-4. Review the `_quarto.yml` configuration file. I made sure that I had a `project block` and an output directory:
+1. Creating a Quarto project was the next step. I wasn't sure whether to select `website` or `blog`. I chose `website` and decided that I could add the blog manually later. I followed [Quarto's docs](https://quarto.org/docs/websites/).
+2. Review the `_quarto.yml` configuration file. I made sure that I had a `project block` and an output directory:
 
 ```yml
 ---
@@ -53,15 +53,15 @@ project:
 ---
 ```
 
-5. Install the [**quarto-social-embeds** extension](https://github.com/sellorm/quarto-social-embeds) into `_extensions` directory to support shortcodes that were already in my existing markdown files.
+1. Install the [**quarto-social-embeds** extension](https://github.com/sellorm/quarto-social-embeds) into `_extensions` directory to support shortcodes that were already in my existing markdown files.
 
 ### Content migration
 
-6. Copy my existing markdown files for a webpage into the root of the repo. I left them as `.md` files but I could have renamed them to `.qmd` files.
+1. Copy my existing markdown files for a webpage into the root of the repo. I left them as `.md` files but I could have renamed them to `.qmd` files.
 
-7. Create a `static` directory for images and other static files.
+2. Create a `static` directory for images and other static files.
 
-8. Create a `blog` directory at the root of the repo. Also create a `posts` directory inside of the `blog` directory. Copy my exisitng markdown files into the posts directory. Again, I left them as `.md` files but I could have renamed them to `.qmd` files. In the `blog` directory, I created an `index.qmd` file which will be the landing page for the blog. The `index.qmd` file included this as content:
+3. Create a `blog` directory at the root of the repo. Also create a `posts` directory inside of the `blog` directory. Copy my exisitng markdown files into the posts directory. Again, I left them as `.md` files but I could have renamed them to `.qmd` files. In the `blog` directory, I created an `index.qmd` file which will be the landing page for the blog. The `index.qmd` file included this as content:
 
 ```md
 ---
@@ -85,7 +85,7 @@ listing:
 
 ### Metadata updates
 
-9. Next, I edited the metadata at the top of each **blog post markdown file**. Using the [guide](https://quarto.org/docs/guide/) and [reference](https://quarto.org/docs/reference/) docs, I added a title, author, date, and description. I also added a `draft: false` line to the metadata of each file that I wanted to publish. I also created a list of categories for each post.
+1. Next, I edited the metadata at the top of each **blog post markdown file**. Using the [guide](https://quarto.org/docs/guide/) and [reference](https://quarto.org/docs/reference/) docs, I added a title, author, date, and description. I also added a `draft: false` line to the metadata of each file that I wanted to publish. I also created a list of categories for each post.
 
 An example of the metadata for this post is:
 
@@ -101,7 +101,7 @@ image: ../../static/images/2023/2023-06-03-quarto.webp
 ---
 ```
 
-10. I also edited the **web page markdown files** to add a title and whether to display the sidebar on the page. For example on the Contact page:
+ 1. I also edited the **web page markdown files** to add a title and whether to display the sidebar on the page. For example on the Contact page:
 
 ```md
 ---
@@ -112,7 +112,7 @@ sidebar: false
 
 ### Theme and Navigation
 
-11. I updated the `_quarto.yml` file to use a light and dark **theme** which can be toggled by the reader.
+ 1. I updated the `_quarto.yml` file to use a light and dark **theme** which can be toggled by the reader.
 
 ```yml
 format:
@@ -123,7 +123,7 @@ format:
     toc: true
 ```
 
-12. I added a **navigation menu** to the `_quarto.yml` file.
+ 1. I added a **navigation menu** to the `_quarto.yml` file.
 
 ```yml
   navbar:
@@ -147,7 +147,7 @@ format:
         aria-label: blog
 ```
 
-13. I added a **footer** with right, left, and center sections.
+ 1. I added a **footer** with right, left, and center sections.
 
 ```yml
   page-footer:
@@ -166,13 +166,13 @@ format:
       This site was built with <a href="https://quarto.org/">Quarto</a>.
 ```
 
-14. I added a **favicon** and **repo** information. My [current `_quarto.yml` file](https://github.com/willingc/willing-consulting-2022/blob/695f037ef5b4962bab07d7255b4d36f2602845ac/_quarto.yml) can be found on GitHub.
+ 1. I added a **favicon** and **repo** information. My [current `_quarto.yml` file](https://github.com/willingc/willing-consulting-2022/blob/695f037ef5b4962bab07d7255b4d36f2602845ac/_quarto.yml) can be found on GitHub.
 
 ### Publishing
 
-15. I published my site with Netlify and followed the excellent instructions in [Quarto's docs](https://quarto.org/docs/publishing/netlify.html).
+ 1. I published my site with Netlify and followed the excellent instructions in [Quarto's docs](https://quarto.org/docs/publishing/netlify.html).
 
-16. The current site is deployed at [https://www.willingconsulting.com](https://www.willingconsulting.com).
+ 2. The current site is deployed at [https://www.willingconsulting.com](https://www.willingconsulting.com).
 
 ## Next steps
 

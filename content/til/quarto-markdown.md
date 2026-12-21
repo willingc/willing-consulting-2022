@@ -7,7 +7,7 @@ slug = "quarto-markdown"
 In Jupyter and GitHub Markdown, you can create lists with the following syntax
 and it will render as a list:
 
-```
+```markdown
 There are two types of container images available:
 - napari
 - napari-xpra
@@ -22,4 +22,3 @@ There are two types of container images available:
 * napari
 * napari-xpra
 ```
-

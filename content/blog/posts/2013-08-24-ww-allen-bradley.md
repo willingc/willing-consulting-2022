@@ -13,7 +13,7 @@ image = "/static/images/placeholder.png"
 image_alt = "placeholder logo image"
 +++
 
-**Distributed Network Data by Alasdair Allan and Kipp Bradford (O’Reilly Media)**
+## Distributed Network Data by Alasdair Allan and Kipp Bradford (O’Reilly Media)
 
 When I pick up a cookbook to try a new recipe, I want to know that the recipe
 has been tested and works. If the recipe doesn’t work out, the cookbook gets

@@ -21,7 +21,7 @@ responses.
 
 <!-- more -->
 
-### Online Python Tutor
+## Online Python Tutor
 
 Learning to use decorators can be frustrating until the learner understands
 how decorators work. To build mastery, students want to visualize what the
@@ -33,14 +33,14 @@ Online Python Tutor lets users enter code and interactively see what is
 happening when the code executes. It breaks things down to a step by step
 visual of how data moves behind the scenes when a program executes.
 
-### Sharing and embedding visualizations
+## Sharing and embedding visualizations
 
 Two great features of Online
 Python Tutor are the user can share live visualizations of the code and can
 embed the visualizations in any web page. The emphasis on sharing and
 collaboration helps teachers to easily communicate concepts to their students.
 
-#### Let's look at a decorator example
+### Let's look at a decorator example
 
 To use the interactive demo, simply click on the 'next' and 'back' buttons to
 move through the code step by step.
@@ -49,7 +49,7 @@ move through the code step by step.
 
 ![Python Tutor visualization of stacked make_bold and make_italic decorators, showing frames, function objects, and the return value "hello world" wrapped in italic tags](/static/images/2015/guo_decorator.png)
 
-### Phillip Guo's research publication
+## Phillip Guo's research publication
 
 For the those that are curious, [Phillip Guo's research
 paper](https://pg.ucsd.edu/publications/Online-Python-Tutor-web-based-program-visualization_SIGCSE-2013.pdf)

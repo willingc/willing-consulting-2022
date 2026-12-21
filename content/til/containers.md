@@ -20,7 +20,6 @@ apt-get install libxml2 -y
 Download the required version of Cuda
 `wget https://developer.download.nvidia.com/compute/cuda/11.7.1/local_installers/cuda_11.7.1_515.65.01_linux.run`
 
-
 Install Cuda
 `sh cuda_11.7.1_515.65.01_linux.run --silent --toolkit --toolkitpath=/home/cuda_11.7`
 

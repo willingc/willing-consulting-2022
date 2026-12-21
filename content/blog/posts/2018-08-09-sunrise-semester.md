@@ -60,5 +60,3 @@ and seeing something in me which I don't always see in myself I would not
 have the courage to build my dreams. Hugs.
 
 ![_Photo credit: pt at Adafruit_](/static/images/ada-blinka.jpg)
-
-

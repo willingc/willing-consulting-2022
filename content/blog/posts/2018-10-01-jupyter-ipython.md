@@ -15,5 +15,4 @@ image_alt = "placeholder logo image"
 
 I love how Jupyter and IPython can empower learners. Here's a GitHub gist that shares some of my favorite resources.
 
-
 {{ <gist user="willingc" id="314eb1e20679ad33633a7cc75977a43a" /> }}

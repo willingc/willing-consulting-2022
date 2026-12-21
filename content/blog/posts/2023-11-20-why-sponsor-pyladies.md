@@ -41,7 +41,7 @@ the breadth and depth of talent in the PyLadies community.
 ## PyLadies Global Conference (PyLadiesCon)
 
 Taking place on the first weekend of December, PyLadies will gather
-together at [PyLadiesCon](https://conference.pyladies.com) for a 
+together at [PyLadiesCon](https://conference.pyladies.com) for a
 weekend filled with insightful talks, engaging panels, and collaborative
 networking opportunities. I can't wait to see the [keynotes](https://conference.pyladies.com) from six global leaders in Python.
 
