@@ -29,7 +29,7 @@ or alternatively install the Julia extension for VS Code.
 
 ## Usage
 
-4. Create a new markdown file with the following front matter. The key item to include is `jupyter:` and the kernel to be used:
+1. Create a new markdown file with the following front matter. The key item to include is `jupyter:` and the kernel to be used:
 
 ```md
 ---
@@ -39,7 +39,7 @@ jupyter: julia-1.8
 ---
 ```
 
-5. From the command line, run `quarto preview` to start the preview server or `Render` in VS Code.
+1. From the command line, run `quarto preview` to start the preview server or `Render` in VS Code.
 
 ```julia
 import Pkg; Pkg.add("Plots")
@@ -47,7 +47,7 @@ import Pkg; Pkg.add("Plots")
 
 ## Parametric Plots
 
-Plot function pair (x(u), y(u)). 
+Plot function pair (x(u), y(u)).
 See [Figure 1](#fig-parametric) for an example.
 
 ```julia
@@ -77,7 +77,6 @@ plot(sin,
 ```
 
 {{ <figure src="/figures/til/julia/fig-parametric-cos-output-1.svg" alt="Sin Plots" caption="Figure 2: Sin Plots" id="fig-parametric-cos" /> }}
-
 
 You should now see rendered charts with Julia.
 

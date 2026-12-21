@@ -22,4 +22,3 @@ There are two types of container images available:
 * napari
 * napari-xpra
 ```
-
