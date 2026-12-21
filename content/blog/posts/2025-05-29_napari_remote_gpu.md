@@ -49,7 +49,7 @@ After receiving access, I created a new GPU droplet using the DigitalOcean contr
 - GPU: NVIDIA RTX4000 ADA
 - Size: 1 GPU - 20 GB VRAM - 8 vCPU - 32 GB RAM - 500 GB Boot Disk
 
-*Insert image here*
+    *Insert image here*
 
 I also set up SSH access by using my SSH key during the droplet creation process. This allows me to connect to the droplet securely without needing a password.
 

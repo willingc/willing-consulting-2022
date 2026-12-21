@@ -38,6 +38,6 @@ Good luck growing your skills and enjoying more git goodness.
 
 ---
 
-_Added 2017-06-04_
+Added 2017-06-04:
 
-_Inspired by a [talk given at Write Speak Code 2016](https://www.slideshare.net/willingc/yes-you-can-git)._
+Inspired by a [talk given at Write Speak Code 2016](https://www.slideshare.net/willingc/yes-you-can-git).
