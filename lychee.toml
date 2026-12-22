@@ -25,6 +25,12 @@ exclude = [
   '^https://blog\.djangogirls\.org/',
   '^https?://(www|shop)\.oreilly\.com/',
   '^http://findingada\.com/',
+  '^https?://awards\.acm\.org',
+  '^https?://mybinder.org',
+  '^http://igg.me/at/fablabsd/x/3914440',
+  '^https://www.ft.com/content/5f8b74f7-68b1-4a6c-88bf-d0dd03579149',
+  # 404 errors
+  '^https://www.edx.org/course/economics-cybersecurity-delftx-econsec101x',
   # This site itself sits behind a Cloudflare bot challenge
   '^https://(www\.)?willingconsulting\.com/',
   # Form POST endpoint; a GET returns 405 by design
